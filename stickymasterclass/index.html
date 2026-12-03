@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Live Masterclass: Build a Sticky Membership Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* ============ EDIT THESE ============ */
+window.MC = {
+  // Start time in UTC. 18:00 UTC = 11am Vancouver = 10am LA (PST).
+  startUTC: "2026-12-15T18:00:00Z",
+  dateLabel: "Tuesday, December 15",
+  endedLabel: "This masterclass has already started.",
+  endedUrl: "https://milliondollarmemberships.com",
+  endedButton: "Join Million Dollar Memberships Club"
+};
+/* ==================================== */
+</script>
+<style>
+:root{
+  --ink:#1C1C1B; --ink2:#4a4741; --taupe:#979086; --taupeD:#6e685e; --off:#F5F5F2; --grey:#C5C4C0; --cream:#F1EBD0; --white:#fff;
+  --head:'Anton',Impact,sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --body:'proxima-nova','Proxima Nova','Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--off);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+h1,h2,h3{font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+h1{font-size:clamp(44px,6.2vw,80px)}
+h2{font-size:clamp(34px,4.4vw,52px)}
+.script{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--taupeD)}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--taupeD);margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--off);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:18px 32px;border-radius:999px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(28,28,27,.2)}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(5px)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:var(--taupe);color:var(--off)}
+.bar .row{display:flex;align-items:center;justify-content:center;gap:20px;padding:9px 20px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.bar a{color:var(--off);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.cd{display:flex;gap:12px}
+.cd div{text-align:center;line-height:1}
+.cd b{display:block;font-family:var(--head);font-weight:400;font-size:21px}
+.cd span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+
+/* hero */
+.hero{padding:64px 0 76px;background:var(--ink);color:var(--off);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url("/assets/cafe.jpg") center/cover;opacity:.18;filter:grayscale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,28,27,.95) 0%,rgba(28,28,27,.7) 55%,rgba(28,28,27,.35) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .script,.dark .script{color:var(--taupe)}
+.hero .btn{background:var(--off);color:var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;background:rgba(245,245,242,.08);border:1px solid rgba(245,245,242,.4);color:var(--off);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#e25d4b;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero h1{margin:20px 0 0}
+.hero h1 .script{display:block;font-size:.5em;margin-top:8px}
+.hero .lead{font-size:19px;color:var(--grey);margin:18px 0 22px;max-width:560px}
+.when{background:var(--off);color:var(--ink);border:0;box-shadow:0 20px 40px rgba(0,0,0,.35);border-radius:18px;padding:18px 20px;margin-bottom:24px;max-width:560px}
+.when .date{font-family:var(--head);font-size:26px;text-transform:uppercase;line-height:1}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zones span{background:#e4e2dc;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.zones span.me{background:var(--ink);color:var(--off)}
+.yours{font-size:14px;color:var(--ink2);margin-top:10px}
+.seats{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--grey);font-weight:600}
+.seatbar{width:140px;height:6px;border-radius:9px;background:rgba(245,245,242,.18);overflow:hidden}
+.seatbar i{display:block;height:100%;width:0;background:var(--taupe);transition:width 1.8s cubic-bezier(.2,.7,.2,1) .4s}
+.in .seatbar i{width:72%}
+.mock{position:relative}
+.mock img{width:100%;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* strip */
+.stripband{background:var(--ink);padding:0 0 64px}
+.strip{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:12px;padding:0 24px;max-width:1120px;margin:0 auto}
+.strip img{filter:grayscale(.6)}
+.strip div{height:200px;border-radius:16px;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* problems */
+.probs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.prob{display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--grey);border-radius:14px;padding:18px 20px;font-size:18px;transition:transform .3s,border-color .3s}
+.prob:hover{transform:translateY(-3px);border-color:var(--ink)}
+.prob b{font-family:var(--head);font-weight:400;font-size:22px;color:var(--taupe);line-height:1.1}
+.then{margin-top:28px;font-family:var(--serif);font-style:italic;font-size:30px;text-align:center}
+
+/* learn */
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.lcard{background:var(--white);border:1px solid var(--grey);border-radius:18px;padding:26px 24px;transition:transform .3s,box-shadow .3s}
+.lcard:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(28,28,27,.1)}
+.lcard .n{font-family:var(--head);font-size:40px;color:var(--taupe);line-height:1}
+.lcard h3{font-size:22px;margin:12px 0 12px;line-height:1.05}
+.lcard ul{list-style:none;display:grid;gap:8px}
+.lcard li{display:flex;gap:10px;font-size:16px;color:var(--ink2)}
+.lcard li::before{content:"✓";color:var(--ink);font-weight:700}
+
+/* register */
+.reg{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.me-photo{border-radius:200px 200px 16px 16px;overflow:hidden;aspect-ratio:8/7;background:#d9d6d0}
+.me-photo img{width:100%;height:100%;object-fit:cover}
+.bio{font-size:16px;color:var(--ink2);margin:10px 0 24px}
+.bio b{color:var(--ink)}
+.regcard{background:var(--off);border:0;border-radius:22px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.regcard .free{display:inline-block;background:var(--cream);font-size:11px;letter-spacing:.2em;font-weight:700;padding:6px 12px;border-radius:999px}
+.regcard h3{font-size:30px;margin:12px 0 4px}
+.regcard .dt{font-weight:600;color:var(--ink2);margin-bottom:18px;font-size:15px}
+.small{font-size:13px;color:var(--ink2);margin-top:12px;text-align:center}
+/* Kajabi form styling */
+.kform .kajabi-form--inline,.kform form,.kform .kajabi-form__content{background:transparent!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important;box-shadow:none!important;border:0!important}
+.kform fieldset{border:0!important;padding:0!important;margin:0!important;display:grid;gap:10px}
+.kform .kajabi-form__form-item{margin:0!important;width:100%!important;max-width:none!important}
+.kform input[type=text],.kform input[type=email],.kform input[type=tel]{width:100%!important;max-width:none!important;height:auto!important;font:16px var(--body)!important;padding:15px 16px!important;border-radius:12px!important;border:1px solid var(--grey)!important;background:#fff!important;color:var(--ink)!important}
+.kform button,.kform input[type=submit]{width:100%!important;background:var(--ink)!important;color:var(--off)!important;border:0!important;border-radius:999px!important;padding:18px!important;font:700 13px var(--body)!important;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.kform .kajabi-form__title,.kform .kajabi-form__subtitle{display:none!important}
+
+/* faq */
+.faq{max-width:780px;margin:24px auto 0}
+.qa{border-bottom:1px solid var(--grey)}
+.qa button{width:100%;background:none;border:0;text-align:left;padding:18px 0;font:600 17px var(--body);color:var(--ink);display:flex;justify-content:space-between;gap:16px;cursor:pointer}
+.qa .pm{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;transition:transform .3s,background .3s,color .3s}
+.qa.open .pm{transform:rotate(45deg);background:var(--ink);color:var(--off)}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.qa .ans p{padding:0 0 18px;color:var(--ink2)}
+.disc{font-size:12px;color:var(--ink2);max-width:780px;margin:36px auto 0;text-align:center;line-height:1.5}
+.cream{background:var(--cream)}
+.dark{background:var(--ink);color:var(--off)}
+.dark .eyebrow{color:var(--taupe)}
+.dark .bio{color:var(--grey)}
+.dark .bio b{color:var(--off)}
+.regcard{color:var(--ink)}
+.regcard .dt{color:var(--ink)!important;font-size:16px!important}
+
+
+.musesec{padding:80px 0;border-bottom:1px solid #333}
+.musegrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.musephoto{border-radius:18px;overflow:hidden;aspect-ratio:3/4;max-width:440px;background:#eee}
+.musephoto img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.musegrid{grid-template-columns:1fr}.musephoto{margin:0 auto;width:100%;max-width:380px}}
+/* hero image */
+.heroimg{position:relative;padding-bottom:30px}
+.paige{aspect-ratio:4/5;border-radius:220px 220px 16px 16px;overflow:hidden;max-width:420px;margin-left:auto;box-shadow:0 40px 70px rgba(0,0,0,.5)}
+.paige img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.heroimg .mini{position:absolute;left:-20px;bottom:0;width:60%;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.host{position:absolute;right:-10px;top:40px;background:var(--off);color:var(--ink);border-radius:14px;padding:12px 16px;font-family:var(--head);font-size:20px;text-transform:uppercase;line-height:1.1;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:bob 5s ease-in-out infinite reverse}
+.host small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.2em;color:var(--taupeD);font-weight:700}
+/* life mosaic */
+.life{padding:80px 0}
+.mosaic{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-areas:"a e g" "f f f";grid-auto-rows:minmax(0,auto);gap:12px;margin-top:36px}
+.mosaic{max-width:1080px;margin-left:auto;margin-right:auto}
+.mosaic figure{position:relative;border-radius:18px;overflow:hidden;margin:0}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mosaic figure:hover img{transform:scale(1.06)}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(28,28,27,.85));color:var(--off);font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.2}
+.ga{grid-area:a}.gb{grid-area:b}.gc{grid-area:c}.gd{grid-area:d}.ge{grid-area:e}.gf{grid-area:f}.gg{grid-area:g}.ga,.ge,.gg{aspect-ratio:4/5}.gf{aspect-ratio:3/2}
+@media (max-width:900px){.mosaic{grid-template-columns:1fr 1fr;grid-template-areas:"a e" "g g" "f f";grid-auto-rows:auto}.gg{aspect-ratio:4/3!important}
+.paige{margin:0 auto;max-width:360px}.heroimg .mini{left:0;width:55%}.host{right:0}}
+@media (max-width:600px){.mosaic{grid-template-columns:1fr;grid-template-areas:"a" "e" "g" "f";grid-auto-rows:auto}}
+
+@media (max-width:900px){
+  section{padding:56px 0}
+  .hero-grid,.reg{grid-template-columns:1fr}
+  .hero{padding:36px 0 56px}
+  .hero-grid{display:flex;flex-direction:column;gap:0}
+  .hero-grid > div:first-child{display:contents}
+  .hero .pill{order:1;align-self:flex-start}
+  .hero h1{order:2;margin-top:16px}
+  .heroimg{order:3;padding:0;margin:22px 0 4px;width:100%}
+  .hero .lead{order:4}
+  .when{order:5}
+  .hcta{order:6}
+  .seats{order:7}
+  .paige{max-width:none;width:100%;aspect-ratio:4/3;border-radius:180px 180px 16px 16px;margin:0}
+  .paige img{object-position:62% 28%}
+  .heroimg .mini,.host{display:none}
+  .bar .row{gap:8px 14px;font-size:12px;padding:7px 12px}
+  .cd b{font-size:18px}
+  .learn{grid-template-columns:1fr}
+  .me-photo{max-width:320px;margin:0 auto;width:100%}
+}
+@media (max-width:600px){
+  .probs{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){display:none}
+  .strip div{height:150px}
+  .regcard{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="row">
+  <span class="js-barlabel">Free live masterclass starts in</span>
+  <div class="cd js-cd"></div>
+  <a href="#register">Save my seat →</a>
+</div></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill rv"><span class="dot"></span>Free live 2 hour masterclass</span>
+      <h1 class="rv d1">Build a sticky membership community <span class="script">people never want to leave.</span></h1>
+      <p class="lead rv d2">Learn how to get members talking to each other, getting results, and renewing month after month. Without you being the glue.</p>
+      <div class="when rv d2">
+        <div class="date js-date">Tuesday, December 15</div>
+        <div class="zones">
+          <span class="me">11am Vancouver</span><span>10am LA (PST)</span><span>12pm Chicago (CST)</span><span>1pm New York (EST)</span><span>6pm London (GMT)</span>
+        </div>
+      </div>
+      <div class="rv d3 hcta"><a href="#register" class="btn">Save my free seat <span class="arr">→</span></a></div>
+      <div class="seats rv d3"><div class="seatbar"><i></i></div>Only 200 seats</div>
+    </div>
+    <div class="heroimg rv d2">
+        <div class="paige"><img src="/assets/paige-bw.jpg" alt="Paige Vandy"></div>
+        <img class="mini" src="https://static.showit.co/1200/_w94Z7e4eNdwvuWd-NjZoA/299379/membership_overview_12.png" alt="Build a Sticky AF Membership Community masterclass">
+        <div class="host"><small>Your host</small>Paige Vandy</div>
+      </div>
+  </div>
+</section>
+
+<section class="dark life">
+  <div class="wrap">
+    <div style="text-align:center">
+      <span class="eyebrow rv">Imagine this</span>
+      <h2 class="rv d1">A community members <span class="script">never want to leave.</span></h2>
+    </div>
+    <div class="mosaic">
+      <figure class="ga rv"><img src="/assets/cafe.jpg" alt="Woman working on a laptop in a concrete cafe"><figcaption>Members talking to each other before you even log in.</figcaption></figure>
+      <figure class="ge rv d1"><img src="/assets/studio.jpg" alt="Woman in a cream sweatsuit with her laptop"><figcaption>A community that keeps going without you being the glue.</figcaption></figure>
+      <figure class="gg rv d2"><img src="/assets/cafe2.jpg" alt="Woman laughing while working on her laptop in a cafe"><figcaption>Members getting real results, and they can't stop talking about it.</figcaption></figure>
+      <figure class="gf rv"><img src="/assets/group.jpg" alt="Founders working together on laptops"><figcaption>Members who feel like they belong, so they stay and renew month after month.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow rv" style="text-align:center">Sound familiar?</span>
+    <h2 class="rv d1" style="text-align:center">If any of this <span class="script">is you...</span></h2>
+    <div class="probs">
+      <div class="prob rv"><b>01</b>Members join... then disappear.</div>
+      <div class="prob rv d1"><b>02</b>Retention is shaky. 1 to 3 months and they're gone.</div>
+      <div class="prob rv"><b>03</b>Members only talk to you. Nothing happens without you.</div>
+      <div class="prob rv d1"><b>04</b>You feel like you're posting into the void.</div>
+      <div class="prob rv"><b>05</b>You need constant launches to keep revenue up.</div>
+      <div class="prob rv d1"><b>06</b>You're worried members don't see the value.</div>
+    </div>
+    <p class="then rv">You don't need more content. You need community architecture.</p>
+  </div>
+</section>
+
+<!-- WHAT YOU'LL LEARN -->
+<section class="cream">
+  <div class="wrap">
+    <span class="eyebrow rv" style="text-align:center">On this masterclass</span>
+    <h2 class="rv d1" style="text-align:center">What I'm <span class="script">covering live.</span></h2>
+    <div class="learn">
+      <div class="lcard rv"><div class="n">01</div><h3>Stop building an audience. Build a community.</h3><ul><li>Why most memberships feel dead</li><li>How to get members connecting with each other, not just you</li></ul></div>
+      <div class="lcard rv d1"><div class="n">02</div><h3>The retention equation</h3><ul><li>The first 48 hours rule</li><li>The monthly rhythm that keeps members excited to stay</li><li>The "success path" that stops drop off</li></ul></div>
+      <div class="lcard rv d2"><div class="n">03</div><h3>Sticky without you being the glue</h3><ul><li>Support standards that don't burn you out</li><li>A community that doesn't collapse when you're offline</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSE STATEMENT -->
+<section class="dark musesec">
+  <div class="wrap musegrid">
+    <div class="musephoto rv"><img src="/assets/muse.jpg" alt="Paige Vandy wearing eye patches that say Community Builder"></div>
+    <div>
+      <span class="eyebrow rv">Your new title</span>
+      <h2 class="rv d1" style="font-size:clamp(44px,6vw,84px)">Community <span class="script" style="display:block">builder.</span></h2>
+      <p class="rv d2" style="color:var(--grey);font-size:19px;margin:18px 0 26px;max-width:480px">Not the person holding it all together. The one who built a place people never want to leave.</p>
+      <a href="#register" class="btn rv d3" style="background:var(--off);color:var(--ink)">Save my seat <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="dark">
+  <div class="wrap reg">
+    <div class="rv">
+      <div class="me-photo"><img src="/assets/paige-portrait.jpg" alt="Paige Vandy"></div>
+    </div>
+    <div>
+      <span class="eyebrow rv">Your host</span>
+      <h2 class="rv d1">Hi, I'm <span class="script">Paige.</span></h2>
+      <p class="bio rv d1">Founder of <b>Million Dollar Memberships Club</b>. I teach founders how to build memberships that become a culture, where people get results, stay longer, and call your community their online home.</p>
+      <div class="regcard rv d2">
+        <span class="free">FREE · LIVE ONLY</span>
+        <h3>Save my seat</h3>
+        <p class="dt"><span class="js-date">Tuesday, December 15</span> · 11am Vancouver · 10am LA (PST) · 12pm Chicago (CST) · 1pm New York (EST)</p>
+        <div class="kform js-form">
+          <script src="https://milliondollarmembershipspodcast.paigevandy.com/forms/2149802362/embed.js"></script>
+        </div>
+        <div class="js-ended" style="display:none">
+          <p class="js-ended-label" style="margin-bottom:16px;font-weight:600"></p>
+          <a class="btn js-ended-btn" href="#" target="_top" style="width:100%"></a>
+        </div>
+        <p class="small">Only 200 seats. The link comes to your inbox.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:56px">
+  <div class="wrap">
+    <h2 class="rv" style="text-align:center;font-size:clamp(30px,3.6vw,42px)">Questions</h2>
+    <div class="faq">
+      <div class="qa"><button>Is there a replay?<span class="pm">+</span></button><div class="ans"><p>The masterclass is live only. If you can't make it, you can choose to buy lifetime replay access when you sign up.</p></div></div>
+      <div class="qa"><button>Who is this for?<span class="pm">+</span></button><div class="ans"><p>Membership owners, new or established, who want an active, connected community built for long term retention.</p></div></div>
+      <div class="qa"><button>What if my membership is brand new?<span class="pm">+</span></button><div class="ans"><p>Perfect. This is the best time to build it the right way from day one.</p></div></div>
+      <div class="qa"><button>How long is it?<span class="pm">+</span></button><div class="ans"><p>Plan for 2 hours live.</p></div></div>
+    </div>
+    <p class="disc">This free training shares education and strategies for building a profitable membership. Results aren't guaranteed and depend on your effort and implementation. When you sign up, you're added to our email list so we can send you the training. You can unsubscribe anytime.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var C = window.MC, start = new Date(C.startUTC).getTime(), ended = false;
+  document.querySelectorAll('.js-date').forEach(function(e){e.textContent=C.dateLabel;});
+
+
+  function u(v,l){return '<div><b>'+String(v).padStart(2,'0')+'</b><span>'+l+'</span></div>';}
+  var cds = document.querySelectorAll('.js-cd');
+  function tick(){
+    var t = start - Date.now();
+    if (t <= 0){
+      if(!ended){
+        ended = true;
+        cds.forEach(function(e){e.innerHTML='';});
+        document.querySelector('.js-barlabel').textContent = C.endedLabel;
+        document.querySelector('.js-form').style.display='none';
+        document.querySelector('.js-ended').style.display='block';
+        document.querySelector('.js-ended-label').textContent=C.endedLabel;
+        var b=document.querySelector('.js-ended-btn'); b.textContent=C.endedButton; b.href=C.endedUrl;
+      }
+      return;
+    }
+    var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+    var html=u(d,'days')+u(h,'hrs')+u(m,'mins')+u(s,'secs');
+    cds.forEach(function(e){e.innerHTML=html;});
+  }
+  tick(); setInterval(tick,1000);
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  document.querySelectorAll('.qa').forEach(function(item){
+    var btn=item.querySelector('button'), body=item.querySelector('.ans');
+    btn.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      body.style.maxHeight = open ? body.scrollHeight+'px' : 0;
+    });
+  });
+})();
+</script>
+</body>
+</html>
