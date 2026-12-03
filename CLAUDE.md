@@ -7,7 +7,8 @@ Paige Vandy's Million Dollar Memberships Club (MDMC) website. Static HTML, hoste
 - `stickymasterclass/index.html` → free monthly Sticky Community masterclass. Each month change only `window.MC.startUTC` (11am Vancouver = 18:00 UTC), `dateLabel`, and the Kajabi form number in the embed script.
 - `blog/` → milliondollarmemberships.com/blog. Posts are made with `python3 blog/new_post.py post.json` (see the script's docstring). Never hand-edit the POSTS START/END markers.
 - `assets/` → photos, mockups, `blog.css`.
-- `BLOG-AGENT.md` → the weekly podcast-to-blog routine.
+- `BLOG-AGENT.md` → the weekly podcast-to-blog routine. Blog posts are ALWAYS drafts on a `draft-<episode#>` branch (preview at https://draft-<n>--milliondollarmemberships.netlify.app) until Paige says "approve blog #<n>"; then merge into main.
+- SEO: every page has a title, meta description, canonical, Open Graph tags and JSON-LD. `robots.txt` and `sitemap.xml` (rebuilt by new_post.py) are at the root.
 
 ## Brand rules (all copy)
 - No em dashes or en dashes, ever.

@@ -3,13 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{TITLE}} | Million Dollar Memberships Blog</title>
+<title>{{SEO_TITLE}}</title>
 <meta name="description" content="{{EXCERPT}}">
 <link rel="canonical" href="https://milliondollarmemberships.com/blog/{{SLUG}}/">
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:description" content="{{EXCERPT}}">
-<meta property="og:image" content="https://milliondollarmemberships.com/assets/paige-portrait.jpg">
+<meta property="og:image" content="https://milliondollarmemberships.com{{COVER}}">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://milliondollarmemberships.com/blog/{{SLUG}}/">
+<meta property="og:site_name" content="Million Dollar Memberships">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITLE}}">
+<meta name="twitter:description" content="{{EXCERPT}}">
+<meta name="twitter:image" content="https://milliondollarmemberships.com{{COVER}}">
+<meta name="author" content="Paige Vandy">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">{{JSONLD}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,8 +41,10 @@
   </div>
 </div></header>
 
+<figure class="cover"><img src="{{COVER}}" alt="{{COVER_ALT}}" width="1600" height="1000"></figure>
 <article>
 {{BODY}}
+{{FAQ}}
 </article>
 
 <section class="cta"><div class="card">

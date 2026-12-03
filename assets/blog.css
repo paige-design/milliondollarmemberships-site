@@ -47,6 +47,20 @@ h1,h2,h3{font-family:var(--head);font-weight:400;text-transform:uppercase;line-h
 .pcard.feature p{color:var(--grey);max-width:720px}
 .pcard.feature .meta{color:var(--taupe)}
 
+/* covers */
+.cover{max-width:960px;margin:-28px auto 0;padding:0 24px;position:relative}
+.cover img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;filter:grayscale(.15)}
+article img{border-radius:14px;margin:26px 0;width:100%}
+article figure figcaption{font-size:14px;color:var(--taupeD);margin-top:-16px;margin-bottom:22px}
+.pcard .thumb{margin:-26px -24px 18px;aspect-ratio:16/9;overflow:hidden;border-radius:17px 17px 0 0}
+.pcard .thumb img{width:100%;height:100%;object-fit:cover}
+.pcard.feature{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.pcard.feature .thumb{margin:0;border-radius:14px;order:2;aspect-ratio:4/3}
+@media (max-width:700px){.pcard.feature{grid-template-columns:1fr}.pcard.feature .thumb{order:0}}
+.faq{margin-top:44px}
+.faq details{border-bottom:1px solid var(--grey);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{margin:10px 0 0}
 /* post page */
 .phead{background:var(--ink);color:var(--off);padding:64px 0 56px}
 .phead .wrap{max-width:860px}
