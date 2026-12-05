@@ -10,8 +10,9 @@ post.json fields:
   subtitle      one-line italic subtitle under the title
   excerpt       meta description, 140 to 160 characters, includes the main keyword
   date          YYYY-MM-DD (episode publish date)
-  episode_url   Podbean episode page link
-  audio_url     episode mp3 link from the RSS enclosure
+  youtube_id    (preferred) YouTube video id. The post then embeds the YouTube episode instead of the audio player
+  episode_url   Podbean episode page link (needed only without youtube_id; optional "listen" link with it)
+  audio_url     episode mp3 link from the RSS enclosure (needed only without youtube_id)
   cover         image path inside the repo, e.g. "/assets/blog/81/cover.jpg" or "/assets/cafe.jpg"
   cover_alt     descriptive alt text for the cover (include the topic naturally)
   body_html     article body HTML (<p>, <h2>, <h3>, <ul>, <ol>, <strong>, <a>,
@@ -30,7 +31,9 @@ SITE = "https://milliondollarmemberships.com"
 
 def main(path):
     p = json.load(open(path))
-    need = ["slug", "title", "subtitle", "excerpt", "date", "episode_url", "audio_url", "cover", "cover_alt", "body_html"]
+    need = ["slug", "title", "subtitle", "excerpt", "date", "cover", "cover_alt", "body_html"]
+    if not p.get("youtube_id"):
+        need += ["episode_url", "audio_url"]
     missing = [k for k in need if not p.get(k)]
     if missing:
         sys.exit("Missing fields: " + ", ".join(missing))
@@ -65,7 +68,12 @@ def main(path):
         "author": {"@type": "Person", "name": "Paige Vandy", "url": SITE + "/"},
         "publisher": {"@type": "Organization", "name": "Million Dollar Memberships Club", "url": SITE + "/",
                       "logo": {"@type": "ImageObject", "url": SITE + "/assets/paige-portrait.jpg"}},
-        "associatedMedia": {"@type": "AudioObject", "contentUrl": p["audio_url"], "name": p["title"]},
+        "associatedMedia": ({"@type": "VideoObject", "name": p["title"], "description": p["excerpt"],
+                             "thumbnailUrl": "https://i.ytimg.com/vi/%s/maxresdefault.jpg" % p["youtube_id"],
+                             "uploadDate": p["date"], "embedUrl": "https://www.youtube.com/embed/%s" % p["youtube_id"],
+                             "contentUrl": "https://www.youtube.com/watch?v=%s" % p["youtube_id"]}
+                            if p.get("youtube_id") else
+                            {"@type": "AudioObject", "contentUrl": p["audio_url"], "name": p["title"]}),
     }, {
         "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -80,11 +88,23 @@ def main(path):
             "<details><summary>%s</summary><p>%s</p></details>\n" % (esc(f["q"]), esc(f["a"])) for f in faq) + "</section>"
     jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
 
+    cover_fig = '<figure class="cover"><img src="%s" alt="%s" width="1600" height="1000"></figure>' % (esc(p["cover"]), esc(p["cover_alt"]))
+    if p.get("youtube_id"):
+        yid = esc(p["youtube_id"])
+        media_head = ""
+        media_main = ('<figure class="video"><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/%s?rel=0" '
+                      'title="%s" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
+                      'allowfullscreen></iframe></div><figcaption>Watch the full episode%s</figcaption></figure>'
+                      % (yid, esc(p["title"]), (' · <a href="%s" target="_blank" rel="noopener">or listen to the podcast</a>' % esc(p["episode_url"])) if p.get("episode_url") else ""))
+    else:
+        media_head = ('<div class="listen">\n    <audio controls preload="none" src="%s"></audio>\n'
+                      '    <a href="%s" target="_blank" rel="noopener">Listen to the full episode →</a>\n  </div>' % (esc(p["audio_url"]), esc(p["episode_url"])))
+        media_main = cover_fig
     page = open(os.path.join(BLOG, "_template.html")).read()
     for k, v in {
         "{{SEO_TITLE}}": esc(seo_title), "{{TITLE}}": esc(p["title"]), "{{SUBTITLE}}": esc(p["subtitle"]),
         "{{EXCERPT}}": esc(p["excerpt"]), "{{SLUG}}": slug, "{{DATE_LABEL}}": label,
-        "{{EPISODE_URL}}": esc(p["episode_url"]), "{{AUDIO_URL}}": esc(p["audio_url"]),
+        "{{MEDIA_HEAD}}": media_head, "{{MEDIA_MAIN}}": media_main,
         "{{COVER}}": esc(p["cover"]), "{{COVER_ALT}}": esc(p["cover_alt"]), "{{JSONLD}}": jsonld,
         "{{FAQ}}": faq_html, "{{BODY}}": p["body_html"],
     }.items():
