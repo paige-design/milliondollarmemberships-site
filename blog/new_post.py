@@ -65,6 +65,7 @@ def main(path):
         "@type": "BlogPosting", "headline": p["title"][:110], "description": p["excerpt"],
         "image": SITE + p["cover"], "datePublished": p["date"], "dateModified": p["date"],
         "mainEntityOfPage": url, "url": url, "inLanguage": "en",
+        **({"keywords": ", ".join(p["keywords"]), "articleSection": "Online Membership Growth"} if p.get("keywords") else {}),
         "author": {"@type": "Person", "name": "Paige Vandy", "url": SITE + "/"},
         "publisher": {"@type": "Organization", "name": "Million Dollar Memberships Club", "url": SITE + "/",
                       "logo": {"@type": "ImageObject", "url": SITE + "/assets/paige-portrait.jpg"}},
@@ -106,7 +107,8 @@ def main(path):
         "{{EXCERPT}}": esc(p["excerpt"]), "{{SLUG}}": slug, "{{DATE_LABEL}}": label,
         "{{MEDIA_HEAD}}": media_head, "{{MEDIA_MAIN}}": media_main,
         "{{COVER}}": esc(p["cover"]), "{{COVER_ALT}}": esc(p["cover_alt"]), "{{JSONLD}}": jsonld,
-        "{{FAQ}}": faq_html, "{{BODY}}": p["body_html"],
+        "{{FAQ}}": faq_html,
+        "{{TAG_META}}": "".join('<meta property="article:tag" content="%s">\n' % esc(k) for k in p.get("keywords", [])) + ('<meta property="article:published_time" content="%sT08:00:00-07:00">\n' % p["date"]) + '<meta property="article:author" content="Paige Vandy">', "{{BODY}}": p["body_html"],
     }.items():
         page = page.replace(k, v)
     os.makedirs(out_dir)
