@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your 24-Hour Waitlist Access | Million Dollar Memberships Club</title>
+<meta name="description" content="Million Dollar Memberships Club is the community for online membership founders. Strategy, templates and live support to grow, sell and keep members.">
+<link rel="canonical" href="https://milliondollarmemberships.com/waitlist-access/">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Million Dollar Memberships">
+<meta property="og:title" content="Million Dollar Memberships Club | Grow an Online Membership People Never Want to Leave">
+<meta property="og:description" content="Million Dollar Memberships Club is the community for online membership founders. Strategy, templates and live support to grow, sell and keep members.">
+<meta property="og:url" content="https://milliondollarmemberships.com/">
+<meta property="og:image" content="https://milliondollarmemberships.com/assets/mock-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://milliondollarmemberships.com/assets/mock-home.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* ============ EDIT THESE ============ */
+window.MDMC = {
+  // WAITLIST 24-HOUR ACCESS PAGE. Doors are always open here.
+  // Each person gets 24 hours from their first visit. Deadline Funnel is the real lock
+  // (it follows them across devices and redirects when time is up). The timer below is the backup.
+  hours: 24,
+  expiredUrl: "https://milliondollarmemberships.com/#waitlist",
+  annualUrl: "https://milliondollarmembershipspodcast.paigevandy.com/offers/SeqUNMND?coupon_code=LIVE26",
+  monthlyUrl: "https://milliondollarmembershipspodcast.paigevandy.com/offers/RuWG9nLD/checkout"
+};
+/* ==================================== */
+</script>
+<style>
+:root{
+  --ink:#1C1C1B; --ink2:#4a4741; --taupe:#979086; --taupeD:#6e685e; --off:#F5F5F2; --grey:#C5C4C0; --cream:#F1EBD0; --white:#fff; --dark2:#262624;
+  --head:'Anton',Impact,sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --body:'proxima-nova','Proxima Nova','Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--off);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:80px 0;position:relative}
+h1,h2,h3{font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+h1{font-size:clamp(46px,6.6vw,88px)}
+h2{font-size:clamp(34px,4.4vw,54px)}
+.script{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--taupeD)}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--taupeD);margin-bottom:14px;display:block}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--off);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:18px 32px;border-radius:999px;transition:transform .25s,box-shadow .25s;border:1px solid transparent;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(28,28,27,.2)}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(5px)}
+.btn.light{background:var(--off);color:var(--ink)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.full{width:100%}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+.dark{background:var(--ink);color:var(--off)}
+.dark .script{color:var(--taupe)}
+.dark .eyebrow{color:var(--taupe)}
+.cream{background:var(--cream)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:var(--taupe);color:var(--off)}
+.bar .row{display:flex;align-items:center;justify-content:center;gap:20px;padding:9px 20px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.bar a{color:var(--off);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.cd{display:flex;gap:12px}
+.cd div{text-align:center;line-height:1}
+.cd b{display:block;font-family:var(--head);font-weight:400;font-size:21px}
+.cd span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+
+/* hero */
+.topnav{background:var(--ink);color:var(--off);border-bottom:1px solid #33332f;position:relative;z-index:5}
+.topnav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.topnav .brand{font-family:var(--head);font-size:22px;letter-spacing:.05em;text-decoration:none;color:var(--off);text-transform:uppercase;line-height:1}
+.topnav .brand span{color:var(--taupe)}
+.topnav .links{display:flex;gap:22px;align-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.topnav .links a{text-decoration:none;color:var(--off);opacity:.85}
+.topnav .links a:hover{opacity:1}
+.topnav .links .pill{border:1px solid var(--taupe);border-radius:999px;padding:9px 16px;opacity:1}
+@media (max-width:760px){.topnav .wrap{height:58px}.topnav .brand{font-size:17px}.topnav .links a.hide-sm{display:none}}
+@media (max-width:380px){.topnav .brand{font-size:15px}}
+.hero{padding:64px 0 80px;background:var(--ink);color:var(--off);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url("/assets/cafe.jpg") center/cover;opacity:.16;filter:grayscale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,28,27,.96) 0%,rgba(28,28,27,.72) 55%,rgba(28,28,27,.4) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;background:rgba(245,245,242,.08);border:1px solid rgba(245,245,242,.4);color:var(--off);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#e25d4b;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero h1{margin-top:20px}
+.hero h1 .script{display:block;font-size:.48em;margin-top:8px}
+.hero .lead{font-size:19px;color:var(--grey);margin:18px 0 28px;max-width:560px}
+.offer{background:var(--off);color:var(--ink);border-radius:18px;padding:20px 22px;margin-bottom:24px;max-width:560px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.offer .big{font-family:var(--head);font-size:28px;text-transform:uppercase;line-height:1}
+.offer .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.offer .chips span{background:#e4e2dc;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.offer .chips span.me{background:var(--ink);color:var(--off)}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.heroimg{position:relative;padding-bottom:20px}
+.paige{aspect-ratio:4/5;border-radius:220px 220px 16px 16px;overflow:hidden;max-width:420px;margin-left:auto;box-shadow:0 40px 70px rgba(0,0,0,.5)}
+.paige img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.tag{position:absolute;background:var(--off);color:var(--ink);border-radius:14px;padding:12px 16px;font-family:var(--head);font-size:22px;text-transform:uppercase;line-height:1.05;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:bob 5s ease-in-out infinite}
+.tag small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.2em;color:var(--taupeD);font-weight:700}
+.tag.t1{right:-10px;top:40px}
+.tag.t2{left:-18px;bottom:60px;animation-direction:reverse}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* pain */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.quote{background:var(--white);border:1px solid var(--grey);border-radius:16px;padding:24px;font-family:var(--serif);font-size:25px;line-height:1.15;font-style:italic;transition:transform .3s}
+.quote:hover{transform:rotate(-1deg) translateY(-4px)}
+.probs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.prob{display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--grey);border-radius:14px;padding:16px 20px;font-size:17px;transition:transform .3s,border-color .3s}
+.prob:hover{transform:translateY(-3px);border-color:var(--ink)}
+.prob b{font-family:var(--head);font-weight:400;font-size:21px;color:var(--taupe);line-height:1.1}
+.then{margin-top:30px;text-align:center}
+.then p{font-size:19px;max-width:660px;margin:0 auto;color:var(--ink2)}
+.then .big{font-family:var(--serif);font-style:italic;font-size:34px;margin-top:10px;color:var(--ink)}
+
+/* mosaic */
+.mosaic{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-areas:"a e g" "f f f";gap:12px;margin:36px auto 0;max-width:1080px}
+.mosaic figure{position:relative;border-radius:18px;overflow:hidden;margin:0}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mosaic figure:hover img{transform:scale(1.06)}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(28,28,27,.88));color:var(--off);font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.2}
+.ga{grid-area:a}.ge{grid-area:e}.gg{grid-area:g}.gf{grid-area:f}
+.ga,.ge,.gg{aspect-ratio:4/5}.gf{aspect-ratio:3/2}
+
+/* swap */
+.swaprow{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;margin-bottom:10px}
+.swaprow .a,.swaprow .b{padding:16px 20px;border-radius:14px;font-size:16px}
+.swaprow .a{border:1px dashed #999;color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--taupe)}
+.swaprow .b{background:var(--ink);color:var(--off);font-weight:600}
+.swaprow .ar{text-align:center;font-size:20px;color:var(--taupe);animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.swaphead{display:grid;grid-template-columns:1fr 50px 1fr;text-align:center;margin:30px 0 10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--taupeD)}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:34px}
+.pillar{border:1px solid var(--grey);border-radius:16px;padding:22px 18px 26px;background:var(--white);transition:background .4s,color .4s,transform .4s;min-height:230px}
+.pillar:hover{background:var(--ink);color:var(--off);transform:translateY(-6px)}
+.pillar .num{font-family:var(--head);font-size:48px;line-height:1;color:var(--grey);transition:color .4s}
+.pillar:hover .num{color:var(--taupe)}
+.pillar h3{margin:14px 0 8px;font-size:20px}
+.pillar p{font-size:15px}
+
+/* inside */
+.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.icard{background:var(--dark2);border:1px solid #3a3a37;border-radius:18px;padding:28px 24px;transition:transform .35s,border-color .35s}
+.icard:hover{transform:translateY(-6px);border-color:var(--taupe)}
+.icard .ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--taupe);display:grid;place-items:center;font-family:var(--head);color:var(--taupe);margin-bottom:18px}
+.icard h3{font-size:22px;margin-bottom:8px}
+.icard p{color:var(--grey);font-size:16px}
+.icard.photo{padding:0;overflow:hidden;min-height:240px}
+.icard.mock{background:var(--off);display:grid;place-items:center;padding:18px}.icard.mock img{object-fit:contain!important;filter:none!important}
+.icard.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4)}
+
+.peek{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.peek figure{margin:0;border-radius:18px;overflow:hidden;background:#1C1C1B;border:1px solid #3a3a37}
+.peek .pk-main{grid-column:1/-1}
+.peek img{width:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.peek figure:hover img{transform:scale(1.03)}
+.peek figcaption{padding:14px 20px 18px;color:var(--grey);font-size:15px}
+.peek figcaption b{color:var(--off);font-family:var(--serif);font-style:italic;font-weight:500;font-size:21px;margin-right:4px}
+@media (max-width:700px){.peek{grid-template-columns:1fr}}
+/* results */
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.res{border-radius:18px;padding:26px 22px;background:var(--white);border:1px solid var(--grey);transition:transform .3s}
+.res:hover{transform:translateY(-5px)}
+.res .n{font-family:var(--head);font-size:48px;line-height:1}
+.res .l{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--taupeD);margin:6px 0 12px}
+.res p{font-size:15px}
+.res .who{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:21px}
+.shots{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:18px;align-items:start}
+.shot{background:var(--white);border:1px solid var(--grey);border-radius:18px;overflow:hidden;padding:16px}
+.shot img{border-radius:8px}
+.fq{background:var(--ink);color:var(--off);border-radius:18px;padding:34px 30px}
+.fq p{font-family:var(--serif);font-size:28px;line-height:1.18;font-style:italic}
+.fq small{display:block;margin-top:16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);font-weight:700}
+.fine{font-size:12px;color:var(--ink2);margin-top:14px;text-align:center}
+
+/* muse */
+.musegrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.musephoto{border-radius:18px;overflow:hidden;aspect-ratio:3/4;max-width:440px;background:#eee}
+.musephoto img{width:100%;height:100%;object-fit:cover}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.fitbox{border-radius:16px;padding:22px 22px}
+.fitbox.yes{background:var(--off);color:var(--ink)}
+.fitbox.no{border:1px solid #444}
+.fitbox h3{font-size:20px;margin-bottom:12px}
+.fitbox ul{list-style:none;display:grid;gap:10px;font-size:15px}
+.fitbox li{display:flex;gap:10px}
+.fitbox.yes li::before{content:"✓";color:var(--taupeD);font-weight:700}
+.fitbox.no li::before{content:"✕";color:var(--taupe);font-weight:700}
+.fitbox.no li{color:var(--grey)}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:40px auto 0}
+.plan{border-radius:22px;padding:36px 32px;background:var(--white);border:1px solid var(--grey);position:relative;display:flex;flex-direction:column}
+.plan.best{background:var(--ink);color:var(--off);border-color:var(--ink);box-shadow:0 30px 60px rgba(28,28,27,.25)}
+.plan .tg{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--taupe);color:var(--off);font-size:11px;letter-spacing:.24em;font-weight:700;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.plan .name{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--taupe)}
+.plan .for{font-family:var(--serif);font-style:italic;font-size:21px;margin:8px 0 16px;line-height:1.2}
+.plan .amt{font-family:var(--head);font-size:64px;line-height:1}
+.plan .amt small{font-family:var(--body);font-size:15px;color:var(--taupe);margin-left:4px}
+.plan .save{font-size:14px;font-weight:600;margin:8px 0 22px;color:var(--taupe)}
+.plan ul{list-style:none;display:grid;gap:11px;margin-bottom:28px;flex:1}
+.plan li{display:flex;gap:10px;font-size:16px}
+.plan li::before{content:"✓";color:var(--taupe);font-weight:700}
+.plan li.x{opacity:.45;text-decoration:line-through}
+.plan li.x::before{content:"✕"}
+.plan li em{font-style:normal;font-size:12px;color:var(--taupe);margin-left:auto;white-space:nowrap;padding-left:8px}
+.plan .note{font-size:13px;text-align:center;margin-top:12px;opacity:.75}
+.bonuses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.bonus{border:1px solid var(--grey);border-radius:16px;padding:22px;background:var(--white)}
+.bonus .bn{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--taupeD)}
+.bonus h3{font-size:20px;margin:8px 0}
+.bonus p{font-size:15px;color:var(--ink2)}
+.bonus .v{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:20px}
+
+/* waitlist */
+.wl{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.wlcard{background:var(--off);color:var(--ink);border-radius:22px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.wlcard .free{display:inline-block;background:var(--cream);font-size:11px;letter-spacing:.2em;font-weight:700;padding:6px 12px;border-radius:999px}
+.wlcard h3{font-size:30px;margin:12px 0 6px}
+.wlcard .dt{font-size:15px;color:var(--ink2);margin-bottom:16px}
+.kform .kajabi-form--inline,.kform form,.kform .kajabi-form__content{background:transparent!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important;box-shadow:none!important;border:0!important}
+.kform fieldset{border:0!important;padding:0!important;margin:0!important;display:grid;gap:10px}
+.kform .kajabi-form__form-item{margin:0!important;width:100%!important;max-width:none!important}
+.kform input[type=text],.kform input[type=email],.kform input[type=tel]{width:100%!important;max-width:none!important;height:auto!important;font:16px var(--body)!important;padding:15px 16px!important;border-radius:12px!important;border:1px solid var(--grey)!important;background:#fff!important;color:var(--ink)!important}
+.kform button,.kform input[type=submit]{width:100%!important;background:var(--ink)!important;color:var(--off)!important;border:0!important;border-radius:999px!important;padding:18px!important;font:700 13px var(--body)!important;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.kform .kajabi-form__title,.kform .kajabi-form__subtitle{display:none!important}
+.wlphoto{border-radius:200px 200px 16px 16px;overflow:hidden;aspect-ratio:4/5;background:#d9d6d0}
+.wlphoto img{width:100%;height:100%;object-fit:cover}
+
+/* founder */
+.founder{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.founder .ph{border-radius:14px 14px 200px 200px;overflow:hidden;aspect-ratio:4/5}
+.founder .ph img{width:100%;height:100%;object-fit:cover}
+.founder p{margin-bottom:14px;font-size:18px}
+.founder .sig{font-family:var(--serif);font-style:italic;font-size:32px}
+
+/* steps + faq + final */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.step{border-top:1px solid var(--taupe);padding-top:20px}
+.step .sn{font-size:12px;letter-spacing:.24em;font-weight:700;color:var(--taupe)}
+.step h3{margin:8px 0;font-size:22px}
+.step p{color:var(--grey)}
+.faq{max-width:800px;margin:26px auto 0}
+.qa{border-bottom:1px solid var(--grey)}
+.qa button{width:100%;background:none;border:0;text-align:left;padding:18px 0;font:600 17px var(--body);color:var(--ink);display:flex;justify-content:space-between;gap:16px;cursor:pointer}
+.qa .pm{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;transition:transform .3s,background .3s,color .3s}
+.qa.open .pm{transform:rotate(45deg);background:var(--ink);color:var(--off)}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.qa .ans p{padding:0 0 18px;color:var(--ink2)}
+.final h2 .script{display:block;font-size:.62em;margin-top:6px}
+.disc{font-size:12px;color:#8b867c;max-width:780px;margin:40px auto 0;text-align:center}
+
+/* open / closed states */
+body.closed .only-open{display:none!important}
+body:not(.closed) .only-closed{display:none!important}
+
+@media (max-width:900px){
+  section{padding:60px 0}
+  .hero{padding:36px 0 56px}
+  .hero-grid{display:flex;flex-direction:column;gap:0}
+  .hero-grid > div:first-child{display:contents}
+  .hero .pill{order:1;align-self:flex-start}
+  .hero h1{order:2;margin-top:16px}
+  .heroimg{order:3;padding:0;margin:22px 0 4px;width:100%}
+  .hero .lead{order:4}
+  .offer{order:5}
+  .hero .btns{order:6}
+  .paige{max-width:none;width:100%;aspect-ratio:4/3;border-radius:180px 180px 16px 16px;margin:0}
+  .paige img{object-position:62% 28%}
+  .tag{display:none}
+  .quotes,.inside,.steps,.bonuses{grid-template-columns:1fr}
+  .probs{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr 1fr}
+  .results{grid-template-columns:1fr 1fr}
+  .shots,.musegrid,.wl,.founder,.fit{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr;gap:34px}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-areas:"a e" "g g" "f f"}
+  .gg{aspect-ratio:4/3}
+  .musephoto,.founder .ph{max-width:380px;width:100%;margin:0 auto}
+  .swaphead{display:none}
+  .swaprow{grid-template-columns:1fr;gap:6px;margin-bottom:18px}
+  .swaprow .ar{transform:rotate(90deg);animation:none}
+  .bar .row{gap:8px 14px;font-size:12px;padding:7px 12px}
+  .cd b{font-size:18px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .pillars,.results{grid-template-columns:1fr}
+  .pillar{min-height:0}
+  .mosaic{grid-template-columns:1fr;grid-template-areas:"a" "e" "g" "f"}
+  .gg{aspect-ratio:4/5}
+  .wlcard{padding:24px 20px}
+  .btn{padding:17px 24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.wlx{padding:32px 0 0;background:var(--ink)}
+.wlx-card{background:var(--cream);color:var(--ink);border-radius:28px;padding:36px 28px;text-align:center;max-width:760px;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.wlx-tag{display:inline-block;background:var(--ink);color:var(--cream);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.wlx-card h2{margin-bottom:14px}
+.wlx-card p{font-size:18px;margin:4px 0}
+.cd.big{justify-content:center;gap:18px;margin:22px 0 16px}
+.cd.big b{font-size:clamp(40px,8vw,64px)}
+.cd.big span{font-size:11px}
+.wlx-warn{font-weight:700;max-width:520px;margin:0 auto 22px!important}
+.wlx-gone{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--off);display:grid;place-items:center;text-align:center;padding:24px}
+.wlx-gone h2{margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="bar"><div class="row">
+  <span>Your 24-hour waitlist access ends in</span>
+  <div class="cd js-cd"></div>
+  <a href="#join">Join now →</a>
+</div></div>
+
+<!-- HERO -->
+<nav class="topnav"><div class="wrap">
+  <a class="brand" href="#">Million Dollar <span>Memberships Club</span></a>
+  <div class="links">
+    <a class="hide-sm" href="/blog/">Blog</a>
+    <a class="hide-sm" href="/stickymasterclass">Free masterclass</a>
+    <a class="pill only-open" href="#join">Join now</a>
+    <a class="pill only-closed" href="#waitlist">Waitlist</a>
+  </div>
+</div></nav>
+
+<section class="wlx">
+  <div class="wrap">
+    <div class="wlx-card">
+      <span class="wlx-tag">Waitlist only · 24 hours</span>
+      <h2>Your doors are open. <span class="script">For 24 hours.</span></h2>
+      <p>You joined the waitlist, so you get in before anyone else.</p>
+      <p>This page is just for you. When the timer hits zero, it disappears.</p>
+      <div class="cd big js-cd"></div>
+      <p class="wlx-warn">You won't be able to get back in after that. Copying the link won't work either. The timer follows you, not the link.</p>
+      <a href="#join" class="btn">Claim my spot <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill rv"><span class="dot"></span>The community for online membership founders</span>
+      <h1 class="rv d1">Build the community <span class="script">people never want to leave.</span></h1>
+      <p class="lead rv d2">The strategy, templates and live support to take your online membership from up and down sales to a community that grows, sells and stays. In any niche.</p>
+      <div class="btns rv d3">
+        <a href="#join" class="btn light only-open">Join now <span class="arr">→</span></a>
+        <a href="#waitlist" class="btn light only-closed">Join the waitlist <span class="arr">→</span></a>
+        <a href="#inside" class="btn ghost">See what's inside</a>
+      </div>
+    </div>
+    <div class="heroimg rv d2">
+      <div class="paige"><img src="/assets/paige-bw.jpg" alt="Paige Vandy, founder of Million Dollar Memberships Club"></div>
+      <div class="tag t1"><small>Your founder</small>Paige Vandy</div>
+      <div class="tag t2"><small>Member win</small>700+ new members</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow rv center">Sound familiar?</span>
+    <h2 class="rv d1 center">The questions that keep you <span class="script">up at night...</span></h2>
+    <div class="quotes">
+      <div class="quote rv">"Why aren't my members staying?"</div>
+      <div class="quote rv d1">"Why is my community so quiet?"</div>
+      <div class="quote rv d2">"Why are my sales so up and down?"</div>
+    </div>
+    <div class="probs">
+      <div class="prob rv"><b>01</b>You're stuck around the same member count and can't break through.</div>
+      <div class="prob rv d1"><b>02</b>New members come in, and just as many cancel.</div>
+      <div class="prob rv"><b>03</b>You post in your community and you're the only one who replies.</div>
+      <div class="prob rv d1"><b>04</b>The launch that used to work barely converts anymore.</div>
+      <div class="prob rv"><b>05</b>You're doing the content, emails, calls and DMs, and nothing moves.</div>
+      <div class="prob rv d1"><b>06</b>Your membership only stays alive if you show up every single day.</div>
+    </div>
+    <div class="then rv">
+      <p>It's not you, and it's not your niche. Most advice teaches you how to <b>start</b> a membership. Almost no one teaches you how to <b>scale</b> a community.</p>
+      <p class="big">That's what we do here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGINE -->
+<section class="dark">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Imagine this</span>
+      <h2 class="rv d1">A membership that grows, <span class="script">sells and stays.</span></h2>
+    </div>
+    <div class="mosaic">
+      <figure class="ga rv"><img src="/assets/cafe.jpg" alt="Founder working on her laptop in a cafe"><figcaption>New member notifications on a day you didn't post.</figcaption></figure>
+      <figure class="ge rv d1"><img src="/assets/studio.jpg" alt="Founder working on her laptop in a studio"><figcaption>A community that keeps going without you being the glue.</figcaption></figure>
+      <figure class="gg rv d2"><img src="/assets/cafe2.jpg" alt="Founder laughing while working on her laptop"><figcaption>Members getting real results, and they can't stop talking about it.</figcaption></figure>
+      <figure class="gf rv"><img src="/assets/group.jpg" alt="Founders working together on laptops"><figcaption>A room full of founders building the same thing you are.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SWAP -->
+<section>
+  <div class="wrap" style="max-width:900px">
+    <div class="center">
+      <span class="eyebrow rv">Inside the Club</span>
+      <h2 class="rv d1">Swap this... <span class="script">for this.</span></h2>
+    </div>
+    <div class="swaphead"><div>Before</div><div></div><div>After</div></div>
+    <div class="swaprow rv"><div class="a">Members leaving as fast as they join</div><div class="ar">→</div><div class="b">Members who stay for years, not months</div></div>
+    <div class="swaprow rv"><div class="a">A quiet community where only you reply</div><div class="ar">→</div><div class="b">Members talking to each other before you log on</div></div>
+    <div class="swaprow rv"><div class="a">One big launch, then crickets</div><div class="ar">→</div><div class="b">Sales events that fill your doors over and over</div></div>
+    <div class="swaprow rv"><div class="a">Showing up every day to keep it alive</div><div class="ar">→</div><div class="b">Systems that run while you live your life</div></div>
+    <div class="swaprow rv"><div class="a">Guessing what to post, email and launch</div><div class="ar">→</div><div class="b">Knowing exactly what to work on next</div></div>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section class="cream">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">The framework</span>
+      <h2 class="rv d1">Five pillars. <span class="script">One million dollar membership.</span></h2>
+      <p class="rv d2" style="margin:14px auto 0;max-width:620px;color:var(--ink2);font-size:18px">Every call, challenge and template inside the Club maps to one of these, so you always know what to work on next.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar rv"><div class="num">01</div><h3>Membership Foundations</h3><p>Structure, pricing and the automations that run in the background.</p></div>
+      <div class="pillar rv d1"><div class="num">02</div><h3>Massive Visibility</h3><p>A consistent presence on one main platform, so the right people find you.</p></div>
+      <div class="pillar rv d2"><div class="num">03</div><h3>Consistent Sales</h3><p>Repeatable sales events and systems that fill your doors without burning you out.</p></div>
+      <div class="pillar rv d3"><div class="num">04</div><h3>Insanely Sticky Community</h3><p>Retention, engagement and a rhythm members build their week around.</p></div>
+      <div class="pillar rv d4"><div class="num">05</div><h3>Building a World</h3><p>Member leaders, mini communities, and a membership that's bigger than you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIDE -->
+<section class="dark" id="inside">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">What's inside</span>
+      <h2 class="rv d1">No more figuring it out <span class="script">alone.</span></h2>
+      <p class="rv d2" style="margin:14px auto 0;max-width:620px;color:var(--grey);font-size:18px">You're not buying another course. You're joining a community of founders building the same thing you are.</p>
+    </div>
+    <div class="peek">
+      <figure class="pk-main rv"><img src="/assets/mock-home.jpg" alt="Inside the Million Dollar Memberships Club community"><figcaption><b>Your new home base.</b> Find your tools, get support, and drop your work on Review Day for feedback from the MDMC team.</figcaption></figure>
+      <figure class="rv d1"><img src="/assets/mock-feed.jpg" alt="Members sharing plans and wins in the MDMC feed"><figcaption><b>The feed.</b> Founders sharing goals and wins, with Paige and the team replying.</figcaption></figure>
+      <figure class="rv d2"><img src="/assets/mock-vault.jpg" alt="The MDMC course and template vault"><figcaption><b>The vault.</b> 81+ templates, mapped to the 5 pillars.</figcaption></figure>
+    </div>
+    <div class="inside">
+      <div class="icard rv"><div class="ic">01</div><h3>Live calls</h3><p>Strategy calls, workshops and hot seats twice a month. Bring your real questions and leave with a plan.</p></div>
+      <div class="icard photo rv d1"><img src="https://static.showit.co/1600/vpMBYiL1HA_VtJAakiQznQ/299379/-_2026-11-27t111544_335.jpg" alt="Members working together at an MDMC event"></div>
+      <div class="icard rv d2"><div class="ic">02</div><h3>Growth challenges</h3><p>Pick what's stuck (quiet community, slow sales, members leaving) and follow the challenge built to fix it.</p></div>
+      <div class="icard rv"><div class="ic">03</div><h3>Template vault</h3><p>Plug and play emails, sales pages, onboarding and launch plans. Never start from a blank page.</p></div>
+      <div class="icard rv d1"><div class="ic">04</div><h3>24/7 community</h3><p>Founders cheering on your wins and keeping you accountable, with Paige and the team inside.</p></div>
+      <div class="icard photo rv d2"><img src="https://static.showit.co/1600/j2NP-9kiwIDKF0SSfAq3yg/299379/mdmc-income-lifestyle.jpg" alt="Working on a laptop by candlelight"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Member results</span>
+      <h2 class="rv d1">Members, <span class="script">in their words.</span></h2>
+    </div>
+    <div class="results">
+      <div class="res rv"><div class="n">700+</div><div class="l">New members</div><p>In under 4 months using the 3 Prong Sales System.</p><div class="who">Anonymous member</div></div>
+      <div class="res rv d1"><div class="n">$30K+</div><div class="l">Months</div><p>After being stuck at $12,000 months for over 2 years.</p><div class="who">Elea</div></div>
+      <div class="res rv d2"><div class="n">$15K+</div><div class="l">Months</div><p>From under $500 a month to $15,000+ in under 6 months.</p><div class="who">Jacey</div></div>
+      <div class="res rv d3"><div class="n">$11K</div><div class="l">First 2 months</div><p>With a brand new membership in a brand new niche.</p><div class="who">Jen</div></div>
+    </div>
+    <div class="shots">
+      <div class="shot rv"><img src="https://static.showit.co/800/WNCDba98eaHP06p5zNwB3Q/299379/screenshot_2026-08-22_at_8_59_47_am.png" alt="Elea's message about her results inside MDMC"></div>
+      <div class="rv d1">
+        <div class="fq"><p>"My goal was to get 35 members and we brought in 101 new members and over $10K in monthly revenue in 90 minutes."</p><small>Elea, after her first mini sales event</small></div>
+        <div class="shot" style="margin-top:18px"><img src="https://static.showit.co/800/eRYcqcDHSiP3hY8Wlbo_KQ/299379/screenshot_2026-08-22_at_9_00_03_am.png" alt="Elea's message continued"></div>
+      </div>
+    </div>
+    <p class="fine">Results vary. These are members who do the work.</p>
+  </div>
+</section>
+
+<!-- COMMUNITY BUILDER + FIT -->
+<section class="dark">
+  <div class="wrap musegrid">
+    <div class="musephoto rv"><img src="/assets/muse.jpg" alt="Paige Vandy wearing eye patches that say Community Builder"></div>
+    <div>
+      <span class="eyebrow rv">Your new title</span>
+      <h2 class="rv d1" style="font-size:clamp(42px,5.6vw,76px)">Community <span class="script" style="display:block">builder.</span></h2>
+      <p class="rv d2" style="color:var(--grey);font-size:18px;margin-top:14px;max-width:480px">Not the person holding it all together. The founder who built a place people never want to leave.</p>
+      <div class="fit">
+        <div class="fitbox yes rv"><h3>This is for you if</h3><ul>
+          <li>You want to turn your expertise into a membership the right way</li>
+          <li>Your membership has holes: quiet community, cancels, up and down sales</li>
+          <li>You're just starting or already established, and want to be THE membership in your industry</li>
+        </ul></div>
+        <div class="fitbox no rv d1"><h3>It's not for you if</h3><ul>
+          <li>You want a get rich quick shortcut</li>
+          <li>You'll buy templates and never use them</li>
+          <li>You won't show up in your own community</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="join">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Become a Milli</span>
+      <h2 class="rv d1 only-open">Ready? <span class="script">Pick your plan.</span></h2>
+      <h2 class="rv d1 only-closed">Doors are closed. <span class="script">Here's what's waiting.</span></h2>
+      <div class="rv d2 only-open" style="margin-top:14px;font-weight:700;color:var(--taupeD)"><span class="js-closelabel"></span></div>
+    </div>
+    <div class="plans">
+      <div class="plan best rv">
+        <div class="tg">BEST VALUE</div>
+        <div class="name">Annual</div>
+        <div class="for">For the founder who's all in and wants the top tier: a full year inside, a private call with me, and the Founders Operating System.</div>
+        <div class="amt">$2,497<small>/ year</small></div>
+        <div class="save">Save $467 vs monthly. That's 2 months free.</div>
+        <ul>
+          <li>24/7 founder community</li>
+          <li>Live strategy, support and hot seat calls</li>
+          <li>Full template vault, unlocked day one</li>
+          <li>Every growth challenge</li>
+          <li>Bonus: Membership Founders Operating System <em>$497 value</em></li>
+          <li>Bonus: Private 30 min kickoff call with Paige <em>$797 value</em></li>
+        </ul>
+        <a href="#" class="btn light full js-annual only-open" target="_top">Join annually <span class="arr">→</span></a>
+        <a href="#waitlist" class="btn light full only-closed">Join the waitlist <span class="arr">→</span></a>
+        <p class="note">Billed yearly and renews each year. Cancel anytime before your next payment.</p>
+      </div>
+      <div class="plan rv d1">
+        <div class="name">Monthly</div>
+        <div class="for">For the founder who wants to get in the room now and grow month by month.</div>
+        <div class="amt">$247<small>/ month</small></div>
+        <div class="save">3 month minimum</div>
+        <ul>
+          <li>24/7 founder community</li>
+          <li>Live strategy, support and hot seat calls</li>
+          <li>Full template vault, unlocked day one</li>
+          <li>Every growth challenge</li>
+          <li class="x">Membership Founders Operating System</li>
+          <li class="x">Private 30 min kickoff call with Paige</li>
+        </ul>
+        <a href="#" class="btn full js-monthly only-open" target="_top">Join monthly <span class="arr">→</span></a>
+        <a href="#waitlist" class="btn full only-closed">Join the waitlist <span class="arr">→</span></a>
+        <p class="note">3 month minimum, then month to month.</p>
+      </div>
+    </div>
+    <div class="bonuses">
+      <div class="bonus rv"><div class="bn">ANNUAL BONUS #1</div><h3>2 months free</h3><p>12 months of growth for the price of 10.</p><div class="v">Save $467</div></div>
+      <div class="bonus rv d1"><div class="bn">ANNUAL BONUS #2</div><h3>Membership Founders Operating System</h3><p>Every task to run your membership (daily to yearly) mapped out in one place.</p><div class="v">$497 value</div></div>
+      <div class="bonus rv d2"><div class="bn">ANNUAL BONUS #3</div><h3>Private kickoff call with Paige</h3><p>30 minutes, just you and me, so you start with a plan made for your membership.</p><div class="v">$797 value</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FOUNDER -->
+<section class="cream">
+  <div class="wrap founder">
+    <div class="ph rv"><img src="/assets/paige-portrait.jpg" alt="Paige Vandy" style="object-position:50% 20%"></div>
+    <div>
+      <span class="eyebrow rv">Meet your founder</span>
+      <h2 class="rv d1" style="margin-bottom:22px">Hi, I'm <span class="script">Paige.</span></h2>
+      <p class="rv">From 2017 to 2019 I was a health coach signing 1:1 clients. Fully booked, exhausted, and barely making ends meet.</p>
+      <p class="rv">So I launched my first membership. With under 2,000 followers.</p>
+      <p class="rv">Members became my biggest advocates, recurring revenue replaced chasing new clients, and my income grew to consistent $40K+ months.</p>
+      <p class="rv">Now I'm building my fourth online membership to $100K a month, and inside the Club I teach you the exact strategies I use every single month.</p>
+      <p class="sig rv">XX, Paige</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="dark">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Here's how it works</span>
+      <h2 class="rv d1">What happens <span class="script">when you join.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="sn">STEP 01</div><h3>Get instant access</h3><p>Take the diagnostics quiz to find your starting point, then dive into the vault and your first challenge.</p></div>
+      <div class="step rv d1"><div class="sn">STEP 02</div><h3>Introduce yourself</h3><p>Share where your membership is at and meet founders building the same thing you are.</p></div>
+      <div class="step rv d2"><div class="sn">STEP 03</div><h3>Get support from day one</h3><p>Post your question in the community the day you join and get answers from me, the team and other founders. No waiting for a call. Then bring the big stuff to a live call and leave with a plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <h2 class="rv center">Questions? <span class="script">I've got you.</span></h2>
+    <div class="faq">
+      <div class="qa"><button>I already have a successful membership. Is this for me?<span class="pm">+</span></button><div class="ans"><p>100%. When you join you'll take the diagnostics quiz to find your starting point, and our live calls give you personalized support wherever you're at. Want more high touch support? Book a private 2 hour session with me at member rates.</p></div></div>
+      <div class="qa"><button>I don't have a big audience. Can I still do this?<span class="pm">+</span></button><div class="ans"><p>Yes. I launched my first membership with under 2,000 followers, and many members start with even fewer. The key is the right offer, positioning and sales strategy, and that's what I teach inside the Club.</p></div></div>
+      <div class="qa"><button>What if I don't know what my membership should be about?<span class="pm">+</span></button><div class="ans"><p>You don't need it all figured out. Inside the Club I'll help you get clear on your niche, your offer and the kind of membership that fits your expertise and your energy.</p></div></div>
+      <div class="qa"><button>How much time will this take each week?<span class="pm">+</span></button><div class="ans"><p>The Club is built for busy founders. Whether you have 20 minutes or a full afternoon, the templates, challenges and calls help you make real progress fast.</p></div></div>
+      <div class="qa"><button>Is there a minimum commitment?<span class="pm">+</span></button><div class="ans"><p>Monthly memberships have a 3 month minimum, then continue month to month. Annual is billed once a year and renews automatically each year, and you can cancel anytime before your next payment. Annual includes all 3 bonuses.</p></div></div>
+      <div class="qa"><button>When do doors open again?<span class="pm">+</span></button><div class="ans"><p>Doors open a few times a year. Join the waitlist and you'll be the first to know, with first access to the best bonuses.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="dark final center">
+  <div class="wrap">
+    <span class="eyebrow rv">Your community could be</span>
+    <h2 class="rv d1" style="font-size:clamp(40px,6vw,80px)">Someone's favourite place <span class="script">to be.</span></h2>
+    <p class="rv d2" style="color:var(--grey);font-size:19px;margin:18px auto 30px;max-width:560px">Let's build your community that becomes your legacy.</p>
+    <div class="rv d3">
+      <a href="#join" class="btn light only-open">Join the Club <span class="arr">→</span></a>
+      <a href="#waitlist" class="btn light only-closed">Join the waitlist <span class="arr">→</span></a>
+    </div>
+    <p class="disc">The information and resources in Million Dollar Memberships Club are for educational purposes only. Results vary based on individual effort, niche and market conditions. We do not guarantee earnings or outcomes. By enrolling, you agree that you are solely responsible for your success and decisions.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var C = window.MDMC, KEY='mdmc_wl_deadline', close;
+  try{close=+localStorage.getItem(KEY);}catch(e){}
+  if(!close){close=Date.now()+C.hours*36e5;try{localStorage.setItem(KEY,String(close));}catch(e){}}
+  document.querySelectorAll('.js-annual').forEach(function(a){a.href=C.annualUrl;});
+  document.querySelectorAll('.js-monthly').forEach(function(a){a.href=C.monthlyUrl;});
+  document.querySelectorAll('.js-closelabel').forEach(function(e){e.textContent=C.closeLabel;});
+  function u(v,l){return '<div><b>'+String(v).padStart(2,'0')+'</b><span>'+l+'</span></div>';}
+  var cds=document.querySelectorAll('.js-cd');
+  function tick(){
+    var t=close-Date.now();
+    if(t<=0){gone();return;}
+    var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+    var html=(d?u(d,'days'):'')+u(h,'hrs')+u(m,'mins')+u(s,'secs');
+    cds.forEach(function(e){e.innerHTML=html;});
+  }
+  function gone(){
+    if(document.querySelector('.wlx-gone'))return;
+    var g=document.createElement('div');g.className='wlx-gone';
+    g.innerHTML='<div><h2>Your 24 hours <span class="script">are up.</span></h2><p>This access has expired.</p><p>Stay on the waitlist and you\'ll be first in line when doors open again.</p><p style="margin-top:22px"><a class="btn light" href="'+C.expiredUrl+'">Back to the waitlist <span class="arr">→</span></a></p></div>';
+    document.body.appendChild(g);
+  }
+  tick(); setInterval(tick,1000);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  document.querySelectorAll('.qa').forEach(function(item){
+    var b=item.querySelector('button'),a=item.querySelector('.ans');
+    b.addEventListener('click',function(){var o=item.classList.toggle('open');a.style.maxHeight=o?a.scrollHeight+'px':0;});
+  });
+})();
+</script>
+</body>
+</html>
