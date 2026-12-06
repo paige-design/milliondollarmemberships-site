@@ -311,6 +311,8 @@ body:not(.closed) .only-closed{display:none!important}
 .cd.big{justify-content:center;gap:18px;margin:22px 0 16px}
 .cd.big b{font-size:clamp(40px,8vw,64px)}
 .cd.big span{font-size:11px}
+.wlx-lbl{margin-top:20px!important;font-size:13px!important;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--taupeD)}
+.cd.big{margin-top:8px!important}
 .wlx-warn{font-weight:700;max-width:520px;margin:0 auto 22px!important}
 .wlx-gone{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--off);display:grid;place-items:center;text-align:center;padding:24px}
 .wlx-gone h2{margin-bottom:14px}
@@ -320,7 +322,7 @@ body:not(.closed) .only-closed{display:none!important}
 
 <!-- TOP BAR -->
 <div class="bar"><div class="row">
-  <span>Your 24-hour waitlist access ends in</span>
+  <span>Your waitlist access expires in</span>
   <div class="cd js-cd"></div>
   <a href="#join">Join now →</a>
 </div></div>
@@ -339,12 +341,13 @@ body:not(.closed) .only-closed{display:none!important}
 <section class="wlx">
   <div class="wrap">
     <div class="wlx-card">
-      <span class="wlx-tag">Waitlist only · 24 hours</span>
-      <h2>Your doors are open. <span class="script">For 24 hours.</span></h2>
-      <p>You joined the waitlist, so you get in before anyone else.</p>
-      <p>This page is just for you. When the timer hits zero, it disappears.</p>
+      <span class="wlx-tag">You're on the waitlist ✓</span>
+      <h2>Here's your early access. <span class="script">For 24 hours.</span></h2>
+      <p>Because you joined the waitlist, you can join Million Dollar Memberships Club right now. Before doors open to everyone else.</p>
+      <p>We save this for the people who take action. So it doesn't stay open long.</p>
+      <p class="wlx-lbl">Your waitlist access expires in</p>
       <div class="cd big js-cd"></div>
-      <p class="wlx-warn">You won't be able to get back in after that. Copying the link won't work either. The timer follows you, not the link.</p>
+      <p class="wlx-warn">This page disappears after 24 hours. Copying the link won't work. Once it's gone, it's gone.</p>
       <a href="#join" class="btn">Claim my spot <span class="arr">→</span></a>
     </div>
   </div>
