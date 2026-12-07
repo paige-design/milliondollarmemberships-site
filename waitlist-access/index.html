@@ -27,8 +27,13 @@ window.MDMC = {
   hours: 24,
   expiredUrl: "https://milliondollarmemberships.com/#waitlist",
   annualUrl: "https://milliondollarmembershipspodcast.paigevandy.com/offers/SeqUNMND?coupon_code=LIVE26",
-  monthlyUrl: "https://milliondollarmembershipspodcast.paigevandy.com/offers/RuWG9nLD/checkout"
+  monthlyUrl: "https://milliondollarmembershipspodcast.paigevandy.com/offers/RuWG9nLD/checkout",
+  // Deadline Funnel email link for this campaign (MDMC Waitlist 24 hrs). If someone lands here
+  // with ?email= (passed from the Kajabi form), send them through it so their timer follows their email.
+  dfLink: "https://dfl0.us/s/1eba6ef4"
 };
+(function(){try{var q=new URLSearchParams(location.search),e=q.get('email')||q.get('em');
+  if(e&&e.indexOf('@')>0&&!/[{}]/.test(e)){location.replace(window.MDMC.dfLink+'?em='+encodeURIComponent(e));}}catch(x){}})();
 /* ==================================== */
 </script>
 <style>
