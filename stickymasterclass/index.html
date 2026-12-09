@@ -166,6 +166,40 @@ h2{font-size:clamp(34px,4.4vw,52px)}
 .heroimg .mini{position:absolute;left:-20px;bottom:0;width:60%;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
 .host{position:absolute;right:-10px;top:40px;background:var(--off);color:var(--ink);border-radius:14px;padding:12px 16px;font-family:var(--head);font-size:20px;text-transform:uppercase;line-height:1.1;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:bob 5s ease-in-out infinite reverse}
 .host small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.2em;color:var(--taupeD);font-weight:700}
+/* hero devices: laptop with Paige + phone showing the community */
+.devices{position:relative;padding:10px 0 40px}
+.laptop{position:relative;width:112%;max-width:640px;margin-left:-4%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.lid{background:#2a2a28;border-radius:14px 14px 4px 4px;padding:10px 10px 12px;border:1px solid #3a3936}
+.screen{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#111}
+.screen img{position:absolute;left:0;top:0;width:62%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.05)}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#1C1C1B 38%,rgba(28,28,27,.15) 60%,transparent 72%)}
+.screen .st{position:absolute;left:auto;right:5%;top:9%;z-index:2;color:var(--off);width:44%;text-align:right}
+.screen .st small{font-family:var(--body);font-weight:700;font-size:clamp(7px,1.1vw,11px);letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.screen .st b{display:block;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(17px,3vw,34px);line-height:.95;margin:6px 0}
+.screen .st i{font-family:var(--serif);font-size:clamp(11px,1.7vw,19px);color:var(--grey)}
+.screen .st span{display:inline-block;margin-top:10px;background:var(--taupe);color:var(--off);border-radius:999px;padding:4px 10px;font-size:clamp(7px,1vw,10px);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.deck{height:14px;background:linear-gradient(#c9c8c3,#8f8e89);border-radius:0 0 14px 14px;margin:0 -5%;position:relative}
+.deck::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:16%;height:5px;background:#77766f;border-radius:0 0 6px 6px}
+.phone{position:absolute;left:-9%;bottom:-34px;width:32%;max-width:200px;aspect-ratio:9/19;background:#111;border-radius:30px;padding:7px;box-shadow:0 30px 50px rgba(0,0,0,.6),0 0 0 1px #3a3936;animation:bob 6s ease-in-out infinite;z-index:3}
+.pscreen{height:100%;border-radius:24px;overflow:hidden;background:var(--off);color:var(--ink);display:flex;flex-direction:column;font-family:var(--body)}
+.pnotch{height:18px;display:flex;justify-content:center;align-items:center;background:var(--off)}
+.pnotch i{width:34%;height:10px;border-radius:9px;background:#111}
+.ptop{padding:6px 10px 8px;border-bottom:1px solid #e4e2dc}
+.ptop b{display:block;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:12px;letter-spacing:.02em}
+.ptabs{display:flex;gap:4px;margin-top:6px;flex-wrap:nowrap;overflow:hidden}
+.ptabs span{font-size:7.5px;font-weight:700;padding:3px 6px;border-radius:99px;background:#e4e2dc;white-space:nowrap}
+.ptabs span.on{background:var(--ink);color:var(--off)}
+.feed{flex:1;overflow:hidden;padding:6px 8px;display:flex;flex-direction:column;gap:6px;background:#ecebe6}
+.post{background:#fff;border-radius:10px;padding:7px 8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.who{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.av{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#c5c4c0,#979086);filter:blur(1.6px);flex:none}
+.nm{height:6px;width:46px;border-radius:4px;background:#c5c4c0;filter:blur(1.4px)}
+.who em{font-style:normal;font-size:7px;color:var(--taupeD);margin-left:auto}
+.post p{margin:0;font-size:8.5px;line-height:1.35}
+.re{display:flex;gap:8px;margin-top:5px;font-size:7.5px;color:var(--taupeD);font-weight:600}
+.tag{display:inline-block;font-size:6.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--cream);border-radius:4px;padding:1px 4px;margin-bottom:3px}
+.devices .host{right:-14px;left:auto;top:-24px;animation:none}
+@media (max-width:900px){.devices{padding:0 0 40px;width:100%}.laptop{max-width:none;width:88%;margin-left:auto}.phone{left:0;width:32%}.devices .host{display:none}.devices{padding-bottom:64px}.phone{width:30%}.ptop b{font-size:9px}.ptabs span{font-size:6.5px;padding:2px 5px}.post p{font-size:7.5px}}
 /* life mosaic */
 .life{padding:80px 0}
 .mosaic{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-areas:"a e g" "f f f";grid-auto-rows:minmax(0,auto);gap:12px;margin-top:36px}
@@ -235,10 +269,29 @@ h2{font-size:clamp(34px,4.4vw,52px)}
       <div class="seats rv d3"><div class="seatbar"><i></i></div>Only 200 seats</div>
     </div>
     <div class="heroimg rv d2">
-        <div class="paige"><img src="/assets/paige-bw.jpg" alt="Paige Vandy"></div>
-        <img class="mini" src="https://static.showit.co/1200/_w94Z7e4eNdwvuWd-NjZoA/299379/membership_overview_12.png" alt="Build a Sticky AF Membership Community masterclass">
+      <div class="devices">
+        <div class="laptop" aria-hidden="true">
+          <div class="lid"><div class="screen">
+            <img src="/assets/paige-bw.jpg" alt="">
+            <div class="st"><small>Live masterclass</small><b>Build a sticky membership community</b><i>people never want to leave</i><br><span>Free · Live on Zoom</span></div>
+          </div></div>
+          <div class="deck"></div>
+        </div>
+        <div class="phone" role="img" aria-label="Inside a busy membership community: members posting wins, welcoming new members and joining a challenge">
+          <div class="pscreen">
+            <div class="pnotch"><i></i></div>
+            <div class="ptop"><b>The Community</b><div class="ptabs"><span class="on">Feed</span><span>Wins 🎉</span><span>Intros 👋</span></div></div>
+            <div class="feed">
+              <div class="post"><div class="who"><span class="av"></span><span class="nm"></span><em>2m</em></div><span class="tag">Wins</span><p>Just hit 100 members!! Two months ago I was stuck at 40. Thank you all 🥂</p><div class="re"><span>❤️ 48</span><span>💬 23 replies</span></div></div>
+              <div class="post"><div class="who"><span class="av"></span><span class="nm"></span><em>15m</em></div><p>Welcome to everyone who joined this week 👋 drop where you're from below!</p><div class="re"><span>❤️ 31</span><span>💬 57 replies</span></div></div>
+              <div class="post"><div class="who"><span class="av"></span><span class="nm"></span><em>1h</em></div><span class="tag">Challenge</span><p>Day 3 done ✅ who's posting their onboarding video today?</p><div class="re"><span>❤️ 19</span><span>💬 14 replies</span></div></div>
+              <div class="post"><div class="who"><span class="av"></span><span class="nm"></span><em>3h</em></div><p>Can someone look at my welcome email before I send it? 🙏</p><div class="re"><span>❤️ 9</span><span>💬 11 replies</span></div></div>
+            </div>
+          </div>
+        </div>
         <div class="host"><small>Your host</small>Paige Vandy</div>
       </div>
+    </div>
   </div>
 </section>
 
