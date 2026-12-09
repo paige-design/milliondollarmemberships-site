@@ -1,6 +1,6 @@
 # milliondollarmemberships.com
 
-Paige Vandy's Million Dollar Memberships Club (MDMC) website. Static HTML, hosted on Netlify (project "milliondollarmemberships"). Every push to `main` publishes the live site automatically. DNS lives in Squarespace.
+Paige Vandy's Million Dollar Memberships Club (MDMC) website. Static HTML, hosted FREE on GitHub Pages (repo paige-design/milliondollarmemberships-site, branch main, root; `CNAME` file sets the domain). Every push to `main` publishes the live site automatically. Moved off Netlify on Dec 9, 2026 because Netlify's free plan only allows about 20 production deploys a month. Netlify is still connected only for free draft-branch previews. DNS lives in Squarespace (login: the account that owns milliondollarmemberships.com, not the onlinefitnesscoachsociety one): A @ 185.199.108.153, CNAME www paige-design.github.io. Never touch the MX or TXT records (Google Workspace email). GitHub Pages has no server redirects, so old URLs get small redirect pages (see blog/why-most-memberships-fail/ etc.). `_redirects` and `netlify.toml` are Netlify-only leftovers.
 
 ## What's here
 - `index.html` → milliondollarmemberships.com (MDMC sales page). Config block `window.MDMC` at the top: `doorsClose` (UTC time when buttons switch to the waitlist), checkout URLs. To reopen doors, set `doorsClose` to the new close time.
