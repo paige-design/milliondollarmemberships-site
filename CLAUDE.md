@@ -4,7 +4,7 @@ Paige Vandy's Million Dollar Memberships Club (MDMC) website. Static HTML, hoste
 
 ## What's here
 - `index.html` → milliondollarmemberships.com (MDMC sales page). Config block `window.MDMC` at the top: `doorsClose` (UTC time when buttons switch to the waitlist), checkout URLs. To reopen doors, set `doorsClose` to the new close time.
-- `stickymasterclass/index.html` → free monthly Sticky Community masterclass. Each month change only `window.MC.startUTC` (11am Los Angeles = 19:00 UTC in winter PST, 18:00 UTC in summer PDT), `dateLabel`, and the Kajabi form number in the embed script.
+- `stickymasterclass/index.html` → free monthly Sticky Community masterclass. Each month change only `window.MC.startUTC` (10am Los Angeles/Vancouver = 18:00 UTC in winter PST, 17:00 UTC in summer PDT), `dateLabel`, and the Kajabi form number in the embed script.
 - `blog/` → milliondollarmemberships.com/blog. Posts are made with `python3 blog/new_post.py post.json` (see the script's docstring). Never hand-edit the POSTS START/END markers.
 - `assets/` → photos, mockups, `blog.css`.
 - `BLOG-AGENT.md` → the weekly podcast-to-blog routine. Blog posts are ALWAYS drafts on a `draft-<episode#>` branch (preview at https://draft-<n>--milliondollarmemberships.netlify.app) until Paige says "approve blog #<n>"; then merge into main.
