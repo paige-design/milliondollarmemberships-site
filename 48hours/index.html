@@ -216,7 +216,18 @@ h2{font-size:clamp(34px,4.4vw,54px)}
 .plan li em{font-style:normal;font-size:12px;color:var(--taupe);margin-left:auto;white-space:nowrap;padding-left:8px}
 .plan .note{font-size:13px;text-align:center;margin-top:12px;opacity:.75}
 .bonuses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
-.bonus{border:1px solid var(--grey);border-radius:16px;padding:22px;background:var(--white)}
+.bonus{border:1px solid var(--grey);border-radius:16px;background:var(--white);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -28px rgba(28,28,27,.45)}
+.bonus .bt{padding:22px 22px 24px}
+.bimg{position:relative;aspect-ratio:1/1;background:var(--off);border-bottom:1px solid var(--grey);overflow:hidden}
+.bimg img{width:100%;height:100%;object-fit:cover;display:block}
+.bimg.os img{object-fit:contain;padding:4%}
+.bimg .tag{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--off);font-size:10px;letter-spacing:.22em;font-weight:700;padding:7px 11px;border-radius:999px;z-index:2}
+.bimg.yr{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12% 10%;gap:16px}
+.yr .big{font-family:var(--head);color:var(--off);font-size:clamp(38px,4.4vw,56px);line-height:1;letter-spacing:.01em;text-align:center}
+.yr .big em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--cream);text-transform:none}
+.yr .months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}
+.yr .months span{border:1px solid #4a4741;border-radius:6px;color:var(--grey);font-size:10px;letter-spacing:.12em;font-weight:600;text-align:center;padding:9px 0}
+.yr .months span.f{background:var(--cream);border-color:var(--cream);color:var(--ink);font-weight:700}
 .bonus .bn{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--taupeD)}
 .bonus h3{font-size:20px;margin:8px 0}
 .bonus p{font-size:15px;color:var(--ink2)}
@@ -279,6 +290,7 @@ body:not(.closed) .only-closed{display:none!important}
   .paige img{object-position:62% 28%}
   .tag{display:none}
   .quotes,.inside,.steps,.bonuses{grid-template-columns:1fr}
+  .bimg{aspect-ratio:4/3}
   .probs{grid-template-columns:1fr}
   .pillars{grid-template-columns:1fr 1fr}
   .results{grid-template-columns:1fr 1fr}
@@ -539,9 +551,9 @@ body:not(.closed) .only-closed{display:none!important}
       </div>
     </div>
     <div class="bonuses">
-      <div class="bonus rv"><div class="bn">ANNUAL BONUS #1</div><h3>2 months free</h3><p>12 months of growth for the price of 10.</p><div class="v">Save $467</div></div>
-      <div class="bonus rv d1"><div class="bn">ANNUAL BONUS #2</div><h3>Membership Founders Operating System</h3><p>Every task to run your membership (daily to yearly) mapped out in one place.</p><div class="v">$497 value</div></div>
-      <div class="bonus rv d2"><div class="bn">ANNUAL BONUS #3</div><h3>Private kickoff call with Paige</h3><p>30 minutes, just you and me, so you start with a plan made for your membership.</p><div class="v">$797 value</div></div>
+      <div class="bonus rv"><div class="bimg yr" aria-hidden="true"><div class="big">12 MONTHS<br><em>for the price of</em> 10</div><div class="months"><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span class="f">FREE</span><span class="f">FREE</span></div></div><div class="bt"><div class="bn">ANNUAL BONUS #1</div><h3>2 months free</h3><p>12 months of growth for the price of 10.</p><div class="v">Save $467</div></div></div>
+      <div class="bonus rv d1"><div class="bimg os"><span class="tag">INCLUDED WITH ANNUAL</span><img src="/assets/bonus-os.jpg" alt="The Membership Founders OS shown on a laptop and tablet: daily, weekly and monthly tasks for running a membership" loading="lazy" width="900" height="900"></div><div class="bt"><div class="bn">ANNUAL BONUS #2</div><h3>Membership Founders Operating System</h3><p>Every task to run your membership (daily to yearly) mapped out in one place.</p><div class="v">$497 value</div></div></div>
+      <div class="bonus rv d2"><div class="bimg"><img src="/assets/bonus-kickoff.jpg" alt="Paige on a private video kickoff call with a member" loading="lazy" width="514" height="543"></div><div class="bt"><div class="bn">ANNUAL BONUS #3</div><h3>Private kickoff call with Paige</h3><p>30 minutes, just you and me, so you start with a plan made for your membership.</p><div class="v">$797 value</div></div></div>
     </div>
   </div>
 </section>
