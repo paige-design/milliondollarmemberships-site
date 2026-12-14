@@ -3,3 +3,4 @@ Allow: /
 Disallow: /blog/_template.html
 
 Sitemap: https://milliondollarmemberships.com/sitemap.xml
+Disallow: /pages/

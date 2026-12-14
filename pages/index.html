@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Pages | Million Dollar Memberships</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C1C1B;--ink2:#4a4741;--taupe:#979086;--taupeD:#6e685e;--off:#F5F5F2;--grey:#C5C4C0;--cream:#F1EBD0;--white:#fff;
+--head:'Anton',Impact,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--body:'proxima-nova','Proxima Nova','Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--off);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{background:var(--ink);color:var(--off);padding:40px 28px 36px}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-family:var(--head);font-weight:400;font-size:44px;text-transform:uppercase;letter-spacing:.01em}
+header h1 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--cream);font-weight:500}
+header p{color:var(--grey);margin-top:8px;font-size:15px;max-width:640px;line-height:1.55}
+main{padding:10px 28px 80px}
+h2{font-size:12px;letter-spacing:.22em;font-weight:700;color:var(--taupeD);text-transform:uppercase;margin:44px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--white);border:1px solid var(--grey);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px -28px rgba(28,28,27,.5)}
+.thumb{position:relative;height:190px;overflow:hidden;background:var(--off);border-bottom:1px solid var(--grey)}
+.thumb iframe{position:absolute;top:0;left:0;width:1280px;height:880px;border:0;transform:scale(.22);transform-origin:0 0;pointer-events:none}
+.thumb a{position:absolute;inset:0;z-index:2}
+.info{padding:16px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font-family:var(--head);font-weight:400;font-size:20px;text-transform:uppercase;line-height:1.1}
+.url{font-size:12.5px;color:var(--taupeD);word-break:break-all}
+.what{font-size:14px;color:var(--ink2);line-height:1.45;flex:1}
+.badge{align-self:flex-start;font-size:10px;letter-spacing:.16em;font-weight:700;padding:5px 9px;border-radius:999px;background:var(--off);border:1px solid var(--grey);color:var(--ink2);text-transform:uppercase}
+.badge.open{background:var(--ink);color:var(--off);border-color:var(--ink)}
+.badge.closed{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:8px}
+.row a,.row button{flex:1;text-align:center;font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:10px 8px;border-radius:999px;cursor:pointer;text-decoration:none}
+.row a{background:var(--ink);color:var(--off);border:1px solid var(--ink)}
+.row button{background:var(--white);color:var(--ink);border:1px solid var(--grey)}
+.row button.ok{background:var(--cream);border-color:var(--cream)}
+.list{background:var(--white);border:1px solid var(--grey);border-radius:14px;overflow:hidden}
+.list div{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid var(--off)}
+.list div:first-child{border-top:0}
+.list span{flex:1;font-size:15px}
+.list a{font-size:12px;color:var(--taupeD);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.list button{font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid var(--grey);background:var(--white);cursor:pointer}
+.how{margin-top:44px;background:var(--ink);color:var(--off);border-radius:14px;padding:26px 24px;line-height:1.6;font-size:15px}
+.how b{color:var(--cream)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>My pages <em>all in one place</em></h1>
+  <p>Every page on milliondollarmemberships.com. Click a preview to open it, or copy the link. Previews are live, so what you see is what people see right now.</p>
+</div></header>
+
+<main><div class="wrap">
+  <h2>Sales pages</h2>
+  <div class="grid" id="sales"></div>
+
+  <h2>Free pages and freebies</h2>
+  <div class="grid" id="free"></div>
+
+  <h2>Blog</h2>
+  <div class="list" id="blog"></div>
+
+  <div class="how">
+    <b>To change a page,</b> just tell Claude in plain words. For example:<br>
+    "Open the 48-hour page until Friday at noon Vancouver time."<br>
+    "Change the masterclass page to January 19."<br>
+    "Swap the calendar link on the starter kit page."<br><br>
+    <b>Where it lives:</b> the pages are hosted free on GitHub (paige-design / milliondollarmemberships-site). Your domain stays in Squarespace. Every change goes live in about a minute.
+  </div>
+</div></main>
+
+<script>
+var SITE = location.origin;
+var PAGES = {
+  sales: [
+    {name:"Main sales page", path:"/", what:"The public MDMC page. Waitlist mode when doors are closed, Join buttons when open.", status:true},
+    {name:"48-hour page", path:"/48hours/", what:"For mini incubators after a masterclass. Turns itself off at the close time and sends people to the main page.", status:true},
+    {name:"24-hour waitlist offer", path:"/waitlist-access/", what:"Waitlist tripwire. Each person gets 24 hours from their first visit. Uses the waitlist checkout links."}
+  ],
+  free: [
+    {name:"Sticky Community masterclass", path:"/stickymasterclass/", what:"Free monthly masterclass sign up. Change the date each month."},
+    {name:"Starter kit", path:"/starter-kit/", what:"Membership Starter Kit checkout plus the free Community Calendar (make a copy link)."}
+  ],
+  blog: [
+    {name:"Blog home", path:"/blog/"},
+    {name:"Why your online community feels dead", path:"/blog/why-your-online-community-feels-dead/"},
+    {name:"Why memberships fail", path:"/blog/why-memberships-fail/"},
+    {name:"Run a membership without being online 24/7", path:"/blog/run-a-membership-without-being-online-24-7/"},
+    {name:"Membership referral ideas", path:"/blog/membership-referral-ideas-turn-members-into-sales-team/"}
+  ]
+};
+function copy(btn, url){
+  var done=function(){btn.textContent="Copied";btn.classList.add("ok");setTimeout(function(){btn.textContent="Copy link";btn.classList.remove("ok");},1500);};
+  if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt("Copy this link:",url);});}else{prompt("Copy this link:",url);}
+}
+function card(p){
+  var url=SITE+p.path, el=document.createElement("div"); el.className="card";
+  el.innerHTML='<div class="thumb"><iframe loading="lazy" tabindex="-1" title="Preview of '+p.name+'"></iframe><a href="'+url+'" target="_blank" rel="noopener" aria-label="Open '+p.name+'"></a></div>'+
+    '<div class="info"><span class="badge">Live</span><h3>'+p.name+'</h3><div class="url">'+url.replace(/^https?:\/\//,"")+'</div><div class="what">'+p.what+'</div>'+
+    '<div class="row"><a href="'+url+'" target="_blank" rel="noopener">Open</a><button type="button">Copy link</button></div></div>';
+  el.querySelector("button").onclick=function(){copy(this,url);};
+  /* the waitlist page starts a 24h timer for whoever views it, so it gets no live preview */
+  var fr=el.querySelector("iframe");
+  if(p.path==="/waitlist-access/"){fr.remove();el.querySelector(".thumb").insertAdjacentHTML("afterbegin",'<div style="height:100%;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--cream);font-family:var(--serif);font-style:italic;font-size:22px;text-align:center;padding:20px">Preview off so it doesn’t start your own 24 hour timer</div>');}
+  else fr.src=url;
+  if(p.status){
+    fetch(url,{cache:"no-store"}).then(function(r){return r.text();}).then(function(h){
+      var m=h.match(/doorsClose:\s*"([^"]+)"/); if(!m) return;
+      var close=new Date(m[1]), b=el.querySelector(".badge"), open=Date.now()<close;
+      var when=close.toLocaleString("en-CA",{timeZone:"America/Vancouver",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+      b.textContent=open?("Doors open until "+when):(p.path==="/"?"Doors closed · waitlist mode":"Off · sends people to main page");
+      b.classList.add(open?"open":"closed");
+    }).catch(function(){});
+  }
+  return el;
+}
+function fit(){document.querySelectorAll(".thumb iframe").forEach(function(f){f.style.transform="scale("+(f.parentNode.clientWidth/1280)+")";});}
+window.addEventListener("resize",fit);
+PAGES.sales.forEach(function(p){document.getElementById("sales").appendChild(card(p));});
+PAGES.free.forEach(function(p){document.getElementById("free").appendChild(card(p));});
+PAGES.blog.forEach(function(p){
+  var url=SITE+p.path,d=document.createElement("div");
+  d.innerHTML='<span>'+p.name+'</span><a href="'+url+'" target="_blank" rel="noopener">Open</a><button type="button">Copy link</button>';
+  d.querySelector("button").onclick=function(){copy(this,url);};
+  document.getElementById("blog").appendChild(d);
+});
+fit();
+</script>
+</body>
+</html>
