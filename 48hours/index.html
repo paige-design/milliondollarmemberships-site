@@ -21,14 +21,11 @@
 <script>
 /* ============ EDIT THESE ============ */
 window.MDMC = {
-  // 48-HOUR MASTERCLASS DOORS PAGE (milliondollarmemberships.com/48hours/)
-  // Same close time for everyone. To open doors for a new round:
-  //   1. set open: true
-  //   2. set closesAt to the close time in UTC (11am Vancouver = 18:00 UTC, BC is UTC-7 year round)
-  // To shut it early, set open: false. After closesAt the page shows "doors are closed" on its own.
-  open: true,
-  closesAt: "2026-12-17T20:00:00Z", // Thu Dec 17, 1pm Vancouver (48 hrs after the Dec 15 masterclass ends)
-  expiredUrl: "https://milliondollarmemberships.com/#waitlist",
+  // 48-HOUR PAGE (milliondollarmemberships.com/48hours/). Same design as the main sales page.
+  // Doors are open until doorsClose (UTC). When it passes, every button switches to the waitlist on its own.
+  // For the next masterclass, set a new doorsClose. 11am Vancouver = 18:00 UTC (BC is UTC-7 year round).
+  doorsClose: "2026-12-17T20:00:00Z",
+  closeLabel: "Doors close Thursday, Dec 17 at 1pm Vancouver",
   annualUrl: "https://milliondollarmembershipspodcast.paigevandy.com/offers/SeqUNMND?coupon_code=LIVE26",
   monthlyUrl: "https://milliondollarmembershipspodcast.paigevandy.com/offers/RuWG9nLD/checkout"
 };
@@ -306,59 +303,32 @@ body:not(.closed) .only-closed{display:none!important}
   .btn{padding:17px 24px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-.wlx{padding:32px 0 0;background:var(--ink)}
-.wlx-card{background:var(--cream);color:var(--ink);border-radius:28px;padding:36px 28px;text-align:center;max-width:760px;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.wlx-tag{display:inline-block;background:var(--ink);color:var(--cream);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
-.wlx-card h2{margin-bottom:14px}
-.wlx-card p{font-size:18px;margin:4px 0}
-.cd.big{justify-content:center;gap:18px;margin:22px 0 16px}
-.cd.big b{font-size:clamp(40px,8vw,64px)}
-.cd.big span{font-size:11px}
-.wlx-lbl{margin-top:20px!important;font-size:13px!important;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--taupeD)}
-.cd.big{margin-top:8px!important}
-.wlx-warn{font-weight:700;max-width:520px;margin:0 auto 22px!important}
-.wlx-gone{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--off);display:grid;place-items:center;text-align:center;padding:24px}
-.wlx-gone h2{margin-bottom:14px}
 </style>
-
 </head>
 <body>
 
 <!-- TOP BAR -->
 <div class="bar"><div class="row">
-  <span>Doors close in</span>
-  <div class="cd js-cd"></div>
-  <a href="#join">Join now →</a>
+  <span class="only-open">Doors are open for 48 hours. They close in</span>
+  <div class="cd js-cd only-open"></div>
+  <a href="#join" class="only-open">Join now →</a>
+  <span class="only-closed">Doors are closed for now. Get first access when they open.</span>
+  <a href="#waitlist" class="only-closed">Join the waitlist →</a>
 </div></div>
 
 <!-- HERO -->
 <nav class="topnav"><div class="wrap">
-  <a class="brand" href="#">Million Dollar <span>Memberships Club</span></a>
+  <a class="brand" href="/">Million Dollar <span>Memberships Club</span></a>
   <div class="links">
     <a class="pill only-open" href="#join">Join now</a>
     <a class="pill only-closed" href="#waitlist">Waitlist</a>
   </div>
 </div></nav>
 
-<section class="wlx">
-  <div class="wrap">
-    <div class="wlx-card">
-      <span class="wlx-tag">Masterclass exclusive</span>
-      <h2>Doors are open. <span class="script">For 48 hours.</span></h2>
-      <p>Because you showed up to the masterclass, you can join Million Dollar Memberships Club right now. The doors are closed to everyone else.</p>
-      <p>We save this for the people who take action. So it doesn't stay open long.</p>
-      <p class="wlx-lbl">Doors close in</p>
-      <div class="cd big js-cd"></div>
-      <p class="wlx-warn">When the timer hits zero, this page closes. Once it's gone, it's gone.</p>
-      <a href="#join" class="btn">Claim my spot <span class="arr">→</span></a>
-    </div>
-  </div>
-</section>
-
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill rv"><span class="dot"></span>The community for online membership founders</span>
+      <span class="pill rv"><span class="dot"></span>Doors are open for 48 hours only</span>
       <h1 class="rv d1">Build the community <span class="script">people never want to leave.</span></h1>
       <p class="lead rv d2">The strategy, templates and live support to take your online membership from up and down sales to a community that grows, sells and stays. In any niche.</p>
       <div class="btns rv d3">
@@ -576,7 +546,25 @@ body:not(.closed) .only-closed{display:none!important}
   </div>
 </section>
 
-
+<!-- WAITLIST (only when doors are closed) -->
+<section class="dark only-closed" id="waitlist">
+  <div class="wrap wl">
+    <div class="wlphoto rv"><img src="/assets/studio.jpg" alt="Founder working on her laptop" style="object-position:50% 30%"></div>
+    <div>
+      <span class="eyebrow rv">Doors open again soon</span>
+      <h2 class="rv d1">Get on the <span class="script">waitlist.</span></h2>
+      <p class="rv d2" style="color:var(--grey);font-size:18px;margin:12px 0 22px;max-width:520px">Waitlist members hear first when doors open, and get first access to the best bonuses before anyone else.</p>
+      <div class="wlcard rv d2">
+        <span class="free">FREE · FIRST ACCESS</span>
+        <h3>Join the waitlist</h3>
+        <p class="dt">No spam. Just a heads up when doors open.</p>
+        <div class="kform">
+          <script src="https://milliondollarmembershipspodcast.paigevandy.com/forms/2148892534/embed.js"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- FOUNDER -->
 <section class="cream">
@@ -640,7 +628,7 @@ body:not(.closed) .only-closed{display:none!important}
 
 <script>
 (function(){
-  var C = window.MDMC, close=C.open?Date.parse(C.closesAt):0;
+  var C = window.MDMC, close = new Date(C.doorsClose).getTime();
   document.querySelectorAll('.js-annual').forEach(function(a){a.href=C.annualUrl;});
   document.querySelectorAll('.js-monthly').forEach(function(a){a.href=C.monthlyUrl;});
   document.querySelectorAll('.js-closelabel').forEach(function(e){e.textContent=C.closeLabel;});
@@ -648,16 +636,10 @@ body:not(.closed) .only-closed{display:none!important}
   var cds=document.querySelectorAll('.js-cd');
   function tick(){
     var t=close-Date.now();
-    if(t<=0){gone();return;}
+    if(t<=0){document.body.classList.add('closed');return;}
     var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
-    var html=(d?u(d,'days'):'')+u(h,'hrs')+u(m,'mins')+u(s,'secs');
+    var html=u(d,'days')+u(h,'hrs')+u(m,'mins')+u(s,'secs');
     cds.forEach(function(e){e.innerHTML=html;});
-  }
-  function gone(){
-    if(document.querySelector('.wlx-gone'))return;
-    var g=document.createElement('div');g.className='wlx-gone';
-    g.innerHTML='<div><h2>Doors are <span class="script">closed.</span></h2><p>This 48-hour window has ended.</p><p>Join the waitlist and you\'ll be first in line when doors open again.</p><p style="margin-top:22px"><a class="btn light" href="'+C.expiredUrl+'">Back to the waitlist <span class="arr">→</span></a></p></div>';
-    document.body.appendChild(g);
   }
   tick(); setInterval(tick,1000);
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});

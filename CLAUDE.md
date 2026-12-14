@@ -5,12 +5,13 @@ Paige Vandy's Million Dollar Memberships Club (MDMC) website. Static HTML, hoste
 ## What's here
 - `index.html` → milliondollarmemberships.com (MDMC sales page). Config block `window.MDMC` at the top: `doorsClose` (UTC time when buttons switch to the waitlist), checkout URLs. To reopen doors, set `doorsClose` to the new close time.
 - `waitlist-access/index.html` → /waitlist-access/ (noindex). Waitlist tripwire: 24 hours per person from first visit, Deadline Funnel campaign 280033 is the real lock. Buttons go to the [WAITLIST 24HR] offers (tag waitlist 24hr signup).
-- `48hours/index.html` → /48hours/ (noindex). 48-hour doors after a masterclass (mini incubator). Same close time for everyone: set `open` and `closesAt` (UTC) in `window.MDMC`. After closesAt (or open: false) it shows "doors are closed" and sends people to the waitlist.
+- `48hours/index.html` → /48hours/ (noindex). EXACT copy of index.html (same design and sections) with 48-hour wording in the top bar and hero pill. Set `doorsClose` (UTC) per masterclass; after it passes the page flips to the waitlist like the main page. If index.html changes, rebuild 48hours from it.
 - `stickymasterclass/index.html` → free monthly Sticky Community masterclass. Each month change only `window.MC.startUTC` (11am Vancouver = 18:00 UTC year round. BC is on permanent Pacific time, UTC-7, since Mar 2026. Los Angeles still changes clocks, so it is 10am PST in winter and 11am PDT in summer. Update the LA/Chicago/New York/London labels in summer), `dateLabel`, and the Kajabi form number in the embed script.
 - `blog/` → milliondollarmemberships.com/blog. Posts are made with `python3 blog/new_post.py post.json` (see the script's docstring). Never hand-edit the POSTS START/END markers.
 - `assets/` → photos, mockups, `blog.css`.
 - `BLOG-AGENT.md` → the weekly podcast-to-blog routine. Blog posts are ALWAYS drafts on a `draft-<episode#>` branch (preview at https://draft-<n>--milliondollarmemberships.netlify.app) until Paige says "approve blog #<n>"; then merge into main.
 - Sales pages (index, waitlist-access, 48hours) have NO nav menu links (no Blog, no Free masterclass). Paige never wants those on sales pages.
+- Never write "Claim my spot" (or "claim your spot") on sales pages. Buttons say Join now / Join the Club.
 - SEO: every page has a title, meta description, canonical, Open Graph tags and JSON-LD. `robots.txt` and `sitemap.xml` (rebuilt by new_post.py) are at the root.
 
 ## Brand rules (all copy)
