@@ -10,6 +10,7 @@ Paige Vandy's Million Dollar Memberships Club (MDMC) website. Static HTML, hoste
 - `blog/` → milliondollarmemberships.com/blog. Posts are made with `python3 blog/new_post.py post.json` (see the script's docstring). Never hand-edit the POSTS START/END markers.
 - `assets/` → photos, mockups, `blog.css`.
 - `BLOG-AGENT.md` → the weekly podcast-to-blog routine. Blog posts are ALWAYS drafts on a `draft-<episode#>` branch (preview at https://draft-<n>--milliondollarmemberships.netlify.app) until Paige says "approve blog #<n>"; then merge into main.
+- Sales pages (index, waitlist-access, 48hours) have NO nav menu links (no Blog, no Free masterclass). Paige never wants those on sales pages.
 - SEO: every page has a title, meta description, canonical, Open Graph tags and JSON-LD. `robots.txt` and `sitemap.xml` (rebuilt by new_post.py) are at the root.
 
 ## Brand rules (all copy)
