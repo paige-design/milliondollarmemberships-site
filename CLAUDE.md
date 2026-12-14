@@ -4,6 +4,8 @@ Paige Vandy's Million Dollar Memberships Club (MDMC) website. Static HTML, hoste
 
 ## What's here
 - `index.html` → milliondollarmemberships.com (MDMC sales page). Config block `window.MDMC` at the top: `doorsClose` (UTC time when buttons switch to the waitlist), checkout URLs. To reopen doors, set `doorsClose` to the new close time.
+- `waitlist-access/index.html` → /waitlist-access/ (noindex). Waitlist tripwire: 24 hours per person from first visit, Deadline Funnel campaign 280033 is the real lock. Buttons go to the [WAITLIST 24HR] offers (tag waitlist 24hr signup).
+- `incubator/index.html` → /incubator/ (noindex). 48-hour doors after a masterclass (mini incubator). Same close time for everyone: set `open` and `closesAt` (UTC) in `window.MDMC`. After closesAt (or open: false) it shows "doors are closed" and sends people to the waitlist.
 - `stickymasterclass/index.html` → free monthly Sticky Community masterclass. Each month change only `window.MC.startUTC` (11am Vancouver = 18:00 UTC year round. BC is on permanent Pacific time, UTC-7, since Mar 2026. Los Angeles still changes clocks, so it is 10am PST in winter and 11am PDT in summer. Update the LA/Chicago/New York/London labels in summer), `dateLabel`, and the Kajabi form number in the embed script.
 - `blog/` → milliondollarmemberships.com/blog. Posts are made with `python3 blog/new_post.py post.json` (see the script's docstring). Never hand-edit the POSTS START/END markers.
 - `assets/` → photos, mockups, `blog.css`.
