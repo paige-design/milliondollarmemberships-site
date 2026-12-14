@@ -22,7 +22,7 @@
 /* ============ EDIT THESE ============ */
 window.MDMC = {
   // 48-HOUR PAGE (milliondollarmemberships.com/48hours/). Same design as the main sales page.
-  // Doors are open until doorsClose (UTC). When it passes, every button switches to the waitlist on its own.
+  // Doors are open until doorsClose (UTC). When it passes, this page sends everyone to the main sales page (/).
   // For the next masterclass, set a new doorsClose. 11am Vancouver = 18:00 UTC (BC is UTC-7 year round).
   doorsClose: "2026-12-17T20:00:00Z",
   closeLabel: "Doors close Thursday, Dec 17 at 1pm Vancouver",
@@ -30,6 +30,8 @@ window.MDMC = {
   monthlyUrl: "https://milliondollarmembershipspodcast.paigevandy.com/offers/RuWG9nLD/checkout"
 };
 /* ==================================== */
+/* After doors close, this page is gone: send visitors to the main sales page. */
+if(Date.now()>=new Date(window.MDMC.doorsClose).getTime()){location.replace("/");}
 </script>
 <style>
 :root{
@@ -648,7 +650,7 @@ body:not(.closed) .only-closed{display:none!important}
   var cds=document.querySelectorAll('.js-cd');
   function tick(){
     var t=close-Date.now();
-    if(t<=0){document.body.classList.add('closed');return;}
+    if(t<=0){document.body.classList.add('closed');location.replace('/');return;}
     var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
     var html=u(d,'days')+u(h,'hrs')+u(m,'mins')+u(s,'secs');
     cds.forEach(function(e){e.innerHTML=html;});
