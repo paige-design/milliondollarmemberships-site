@@ -126,7 +126,7 @@ def main(path):
     idx = idx.replace(marker, marker + card, 1)
     open(idx_path, "w").write(idx)
 
-    urls = [SITE + "/", SITE + "/stickymasterclass/", SITE + "/starter-kit/", SITE + "/work-together/", SITE + "/blog/"]
+    urls = [SITE + "/", SITE + "/stickymasterclass/", SITE + "/starter-kit/", SITE + "/work-together/", SITE + "/100-members/", SITE + "/blog/"]
     for name in sorted(os.listdir(BLOG)):
         if os.path.isfile(os.path.join(BLOG, name, "index.html")):
             urls.append("%s/blog/%s/" % (SITE, name))
