@@ -20,11 +20,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
-/* ===== EDIT HERE =====
-   formId: the Kajabi form number for the 100 members guide opt-in.
-   While it's empty, the sign up button sends people to the old guide page. */
+/* Kajabi form for the 100 members guide opt-in: 2149646644.
+   To change it, swap the number in the embed script in the #get section. */
 window.G100 = {
-  formId: "",
+  formId: "2149646644",
   fallbackUrl: "https://paigevandy.com/100-members-guide"
 };
 /* ===================== */
@@ -193,7 +192,7 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;text-transform:no
     <h2>Get your next <em>100 members</em></h2>
     <p>The complete step by step plan to <strong>sign your next 100+ members</strong>, sent straight to your inbox.</p>
     <div class="formcard">
-      <div class="kform js-form" id="kform"></div>
+      <div class="kform js-form" id="kform"><script src="https://milliondollarmembershipspodcast.paigevandy.com/forms/2149646644/embed.js"></script></div>
     </div>
     <p class="spam">If you don't see the email right away, check your spam or promotions folder.</p>
     <p class="close">Your next 100 members are a strategy,<br>not a lucky launch.</p>
@@ -204,17 +203,5 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;text-transform:no
   <div class="wrap">Disclaimer: The information and resources in the Get Your Next 100 Members Guide + Workbook are for educational and informational purposes only. Results vary based on individual effort, business niche and market conditions. We do not guarantee earnings or outcomes. By downloading, you agree that you are solely responsible for your success and decisions.<br><br>© Paige Vandy Media Inc.</div>
 </footer>
 
-<script>
-(function(){
-  var box=document.getElementById("kform"), c=window.G100;
-  if(c.formId){
-    var s=document.createElement("script");
-    s.src="https://milliondollarmembershipspodcast.paigevandy.com/forms/"+c.formId+"/embed.js";
-    box.appendChild(s);
-  } else {
-    box.innerHTML='<a class="fb" href="'+c.fallbackUrl+'">Send me the free guide →</a>';
-  }
-})();
-</script>
 </body>
 </html>
