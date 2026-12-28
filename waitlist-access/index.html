@@ -33,6 +33,7 @@ window.MDMC = {
   dfLink: "https://dfl0.us/s/1eba6ef4"
 };
 (function(){try{var q=new URLSearchParams(location.search),e=q.get('email')||q.get('em');
+  if(!e){try{e=localStorage.getItem('mdmc_wl_email');localStorage.removeItem('mdmc_wl_email');}catch(y){}}
   if(e&&e.indexOf('@')>0&&!/[{}]/.test(e)){location.replace(window.MDMC.dfLink+'?em='+encodeURIComponent(e));}}catch(x){}})();
 /* ==================================== */
 </script>

@@ -662,5 +662,9 @@ body:not(.closed) .only-closed{display:none!important}
   });
 })();
 </script>
+<script>
+/* Waitlist sign up: remember the email so /waitlist-access/ can start this person's own 24 hour timer. */
+document.addEventListener('submit',function(e){try{var f=e.target;if(!f.closest||!f.closest('.kform'))return;var em=f.querySelector('input[type=email]');if(em&&em.value.indexOf('@')>0)localStorage.setItem('mdmc_wl_email',em.value.trim());}catch(x){}},true);
+</script>
 </body>
 </html>
