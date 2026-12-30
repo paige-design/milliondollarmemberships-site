@@ -11,6 +11,7 @@ Paige Vandy's Million Dollar Memberships Club (MDMC) website. Static HTML, hoste
 - `starter-kit/index.html` → /starter-kit/: Membership Starter Kit checkout + free Community Calendar (Google Sheet /copy link). Moved from Showit (paigevandy.com/starter-kit).
 - `work-together/index.html` → /work-together/: link-in-bio page (Join the Club, private coaching Typeform, free 100 members guide, podcast). Its 100 members button goes to /100-members/.
 - `100-members/index.html` → /100-members/: free Get Your Next 100 Members guide + workbook opt-in (moved from Showit paigevandy.com/100-members-guide). Kajabi opt-in form 2149646644 (embed script in the #get section). Mockup assets/g100-mockup.jpg is built from the guide PDF in the Claude Project.
+- `vision-board/index.html` → /vision-board/: 2027 Vision Board Session (live Jan 1, 2027, 5pm Vancouver = 2027-01-02T00:00Z). $27 public, free for MDMC members. Set `window.VB.checkoutUrl` to the Kajabi $27 checkout. Photo assets/vision-lake.jpg is Paige's lake house photo (from Showit).
 - `blog/` → milliondollarmemberships.com/blog. Posts are made with `python3 blog/new_post.py post.json` (see the script's docstring). Never hand-edit the POSTS START/END markers.
 - `assets/` → photos, mockups, `blog.css`.
 - `BLOG-AGENT.md` → the weekly podcast-to-blog routine. Blog posts are ALWAYS drafts on a `draft-<episode#>` branch (preview at https://draft-<n>--milliondollarmemberships.netlify.app) until Paige says "approve blog #<n>"; then merge into main.
